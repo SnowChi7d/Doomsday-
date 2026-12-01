@@ -1,0 +1,2452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doom Is No Man’s Second Choice | Doomsday Readiness</title>
+<meta name="description" content="A fan-made tracker for how ready you are for Avengers: Doomsday. Tick what you have watched, climb the ranks and share your ID card. Unofficial fan project.">
+<meta property="og:title" content="Doomsday Readiness">
+<meta property="og:description" content="How ready are you for Doom? An unofficial fan-made tracker.">
+<meta property="og:image" content="/media/bg4.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%92%9A%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--ink:#07080A;--ink2:#0F1115;--steel:#1E2228;--steel2:#3A414A;--em:#0B2B1B;--emb:#1f9d62;--cr:#FF1E42;--tx:#e9ece8;--mut:#8b929b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--tx);font:16px/1.5 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:50}
+h1,h2,h3,.big{font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;letter-spacing:.08em;font-weight:400;margin:0;text-transform:uppercase}
+canvas#fx{position:fixed;inset:0;z-index:-1;opacity:.7;pointer-events:none}
+#bg{position:fixed;inset:0;z-index:-2;background:var(--ink)}
+#bg i{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 2.5s}
+#bg i.on{opacity:1}
+#bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(7,8,10,.5),rgba(7,8,10,.72))}
+#cg .say{font-size:20px;color:#fff;max-width:420px}
+.screen{display:none;min-height:100vh;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px}
+.screen.on{display:flex}
+#intro{background:#000;position:fixed;inset:0;z-index:40;padding:0}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(560px,92vw);margin-bottom:24px}
+.tile{background:var(--steel);border:1px solid var(--steel2);height:64px;display:flex;align-items:center;justify-content:center;font:12px/1.1 "Bebas Neue",Impact,sans-serif;letter-spacing:.06em;color:var(--mut);padding:4px;overflow:hidden}
+.tile.hot{color:#fff;background:var(--cr)}
+.glitch{font-size:clamp(40px,10vw,84px);color:var(--cr);text-shadow:2px 0 var(--emb),-2px 0 #fff;animation:g .4s infinite steps(2)}
+@keyframes g{50%{transform:translate(2px,-1px)}}
+.btn{background:var(--cr);color:#fff;border:0;padding:12px 26px;font:22px "Bebas Neue",Impact,sans-serif;letter-spacing:.1em;cursor:pointer;clip-path:polygon(0 0,100% 0,100% 70%,92% 100%,0 100%);transition:.2s}
+.btn:hover{box-shadow:0 0 22px var(--cr);transform:translateY(-2px)}
+.ghost{background:none;border:1px solid var(--steel2);color:var(--mut);padding:8px 16px;cursor:pointer;font:inherit;font-size:13px;margin-top:16px}
+input[type=text]{background:var(--ink2);border:1px solid var(--steel2);color:var(--tx);padding:14px;font:inherit;font-size:18px;width:min(360px,90vw);text-align:center;margin:14px 0;border-radius:0}
+input[type=text]:focus{outline:0;border-color:var(--cr);box-shadow:0 0 14px rgba(255,30,66,.4)}
+.avs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:460px;margin-bottom:14px}
+.av{width:78px;cursor:pointer;opacity:.55;font-size:11px;color:var(--mut)}
+.av.sel{opacity:1;color:#fff}
+.av svg{width:56px;height:56px;display:block;margin:0 auto 4px}
+.av.sel svg circle{stroke:#fff;stroke-width:4}
+main{max-width:980px;margin:0 auto;padding:20px 16px 80px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:rgba(7,8,10,.88);backdrop-filter:blur(8px);padding:10px 16px;border-bottom:1px solid var(--steel2)}
+nav a{color:var(--mut);text-decoration:none;font:20px "Bebas Neue",Impact,sans-serif;letter-spacing:.1em;padding:2px 10px}
+nav a:hover{color:var(--cr)}
+nav .sp{flex:1}
+.tog{font-size:12px;border:1px solid var(--steel2);background:var(--ink2);color:var(--tx);padding:6px 12px;cursor:pointer}
+.tog.full{border-color:var(--emb);color:var(--emb)}
+section{margin-top:44px}
+section>h2{font-size:34px;color:#fff;border-left:6px solid var(--cr);padding-left:12px;margin-bottom:14px}
+.hero{text-align:center;padding:40px 0 10px}
+.hero h1{font-size:clamp(40px,8.5vw,96px);line-height:.95;background:linear-gradient(#fff,#7d8791);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut)}
+.clock{display:flex;gap:10px;justify-content:center;margin:20px 0}
+.clock div{background:var(--ink2);border:1px solid var(--cr);padding:10px 14px;min-width:72px;box-shadow:0 0 18px rgba(255,30,66,.25)}
+.clock b{display:block;font:44px/1 "Bebas Neue",Impact,sans-serif;color:var(--cr)}
+.clock span{font-size:11px;color:var(--mut);letter-spacing:.2em}
+.panel{background:linear-gradient(135deg,var(--steel),var(--ink2));border:1px solid var(--steel2);padding:20px;position:relative;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:6px 6px}
+.score{display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:center}
+.score .big{font-size:76px;line-height:1;color:var(--rc,#fff)}
+.bar{height:14px;background:var(--ink);border:1px solid var(--steel2);margin:8px 0}
+.bar i{display:block;height:100%;background:var(--rc,var(--cr));width:0;transition:width .5s;box-shadow:0 0 12px var(--rc,var(--cr))}
+.rank{font-size:30px;color:var(--rc)}
+.say{color:var(--mut);font-style:italic}
+.ch{display:flex;gap:12px;align-items:center;margin-top:10px}
+.ch svg{width:54px;height:54px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--steel2);background:var(--ink2);color:var(--mut);padding:5px 12px;cursor:pointer;font-size:13px}
+.chip.on,.chip:hover{border-color:var(--cr);color:#fff;box-shadow:0 0 10px rgba(255,30,66,.4)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.card{background:var(--ink2);border:1px solid var(--steel2);padding:12px;cursor:pointer;position:relative;transition:.2s;display:flex;flex-direction:column;gap:4px}
+.card:hover{border-color:var(--cr);box-shadow:0 0 16px rgba(255,30,66,.35);transform:translateY(-2px)}
+.card.seen{border-color:var(--emb);background:linear-gradient(var(--em),var(--ink2))}
+.card .t{font-weight:600}
+.card .m{font-size:12px;color:var(--mut)}
+.card .tick{position:absolute;top:8px;right:10px;font-size:20px;color:var(--emb)}
+.card .star{position:absolute;bottom:8px;right:10px;color:var(--mut);font-size:18px}
+.card .star.on{color:#f5c518}
+.lore{font-size:12.5px;color:#b9c2bb;margin-top:4px;border-top:1px dashed var(--steel2);padding-top:4px}
+body.safe .lore{filter:blur(6px);user-select:none}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+select{background:var(--ink2);color:var(--tx);border:1px solid var(--steel2);padding:8px;font:inherit}
+.trk{display:flex;gap:10px;padding:8px 10px;border-bottom:1px solid var(--steel2);cursor:pointer}
+.trk:hover{background:var(--steel)}
+.trk .n{color:var(--cr);font:20px "Bebas Neue",Impact,sans-serif;width:28px}
+.trk.seen{opacity:.45;text-decoration:line-through}
+.lb{width:100%;border-collapse:collapse}
+.lb td{padding:8px;border-bottom:1px solid var(--steel2)}
+.lb tr.me td{color:var(--cr)}
+#cardc{max-width:100%;height:auto;border:1px solid var(--steel2);display:block;margin-bottom:12px}
+.note{font-size:12px;color:var(--mut)}
+@media(max-width:560px){.score{grid-template-columns:1fr;text-align:center}.ch{justify-content:center}.clock div{min-width:60px;padding:8px}}
+.score .big.n{font-size:58px}
+.tn{font:30px "Bebas Neue",Impact,sans-serif;letter-spacing:.08em;margin:26px 0 8px;color:#fff}
+.tn span{color:var(--mut);font-size:18px;margin-left:10px}
+.pill{display:inline-block;background:var(--emb);color:#000;padding:2px 10px;font-weight:700;border-radius:99px;animation:up 1.8s forwards}
+@keyframes up{0%{opacity:0;transform:translateY(8px)}15%,80%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--emb);color:#000;padding:10px 18px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.bdg{background:var(--ink2);border:1px solid var(--steel2);padding:10px;opacity:.7}
+.bdg.ok{opacity:1;border-color:#ffcf4a;box-shadow:0 0 14px rgba(255,207,74,.35)}
+.opt{position:relative;display:flex;justify-content:space-between;padding:10px 12px;margin:4px 0;border:1px solid var(--steel2);cursor:pointer;overflow:hidden}
+.opt i{position:absolute;left:0;top:0;bottom:0;background:rgba(255,30,66,.25);z-index:0}
+.opt span,.opt b{position:relative;z-index:1}
+.opt.mine{border-color:var(--emb)}
+.seal{width:90px;height:90px;border:4px solid var(--emb);border-radius:50%;margin:0 auto 12px;box-shadow:0 0 24px var(--emb);animation:crack 1.1s ease-out}
+@keyframes crack{from{transform:scale(.2) rotate(-120deg);opacity:0}to{transform:none;opacity:1}}
+#tick{background:#000;border-bottom:1px solid var(--cr);color:var(--cr);font:13px "Courier New",monospace;padding:6px 14px;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.sacred{--ink:#0b1630;--ink2:#13254a;--steel:#1c3566;--steel2:#4a6fb0;--cr:#f2c230;--emb:#6fb7ff;--em:#0e2a5c;--mut:#a9b8d6}
+body.sacred #bg::after{background:linear-gradient(rgba(11,22,48,.6),rgba(11,22,48,.82))}
+body.wrath{animation:wr .3s 10}
+@keyframes wr{50%{filter:hue-rotate(90deg) contrast(1.4)}}
+.rm{width:min(520px,94vw);padding:22px;border:3px solid var(--ac);text-align:center;border-radius:6px;animation-duration:1.1s;animation-timing-function:ease-out}
+.rm .tele{font:12px "Courier New",monospace;letter-spacing:.12em;opacity:.8;margin-bottom:8px}
+.rm .quote{font-style:italic;margin:10px 0;line-height:1.45}
+.rm .pl2{display:inline-block;border:1px solid var(--ac);padding:4px 12px;font:12px "Courier New",monospace;margin:6px 0}
+.rm .foot{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.rm .ghost{color:inherit;border-color:currentColor;margin:0}
+.a-slam{animation-name:slam}.a-ripple{animation-name:ripple}.a-bars{animation-name:bars}.a-sweep{animation-name:sweep}.a-beam{animation-name:beam}.a-flash{animation-name:flash}.a-crack{animation-name:crack2}.a-light{animation-name:light}
+@keyframes slam{from{transform:scale(2.2) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes ripple{0%{box-shadow:0 0 0 0 var(--ac)}100%{box-shadow:0 0 0 70px transparent}}
+@keyframes bars{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes sweep{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes beam{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes flash{0%{filter:brightness(4)}100%{filter:none}}
+@keyframes crack2{from{transform:scale(.6);filter:blur(12px);opacity:0}to{transform:none;filter:none;opacity:1}}
+@keyframes light{from{filter:brightness(5) saturate(0);opacity:0}to{filter:none;opacity:1}}
+/* frosted glass */
+.panel,.card,.bdg,.opt,.clock div,.chip,.tog,.rm.glass{background:rgba(24,28,34,.42);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 28px rgba(0,0,0,.35)}
+.panel{border-radius:20px}.card{border-radius:16px}.bdg{border-radius:16px}.opt{border-radius:12px}.chip,.tog{border-radius:999px}.clock div{border-radius:14px}
+.card.seen{background:linear-gradient(rgba(31,157,98,.28),rgba(24,28,34,.42))}
+.chip.on,.chip:hover{background:rgba(255,30,66,.22)}
+nav{background:rgba(10,12,16,.45);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%)}
+#dock{display:none}
+/* progress ring */
+.rw{position:relative;width:150px;height:150px;margin:0 auto}
+.rw svg{transform:rotate(-90deg);width:100%;height:100%}
+.rb{fill:none;stroke:rgba(255,255,255,.12);stroke-width:8}
+.rf{fill:none;stroke:var(--rc,var(--cr));stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .9s ease;filter:drop-shadow(0 0 6px var(--rc,var(--cr)))}
+#r2{stroke:#fff;stroke-width:6}
+.rn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.rn .big.n{font-size:34px}
+/* tilting foil card */
+.tilt{position:relative;display:inline-block;max-width:100%;transition:transform .15s ease-out;transform-style:preserve-3d;border-radius:16px;overflow:hidden;margin-bottom:12px}
+.tilt::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.85;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.4),transparent 45%),linear-gradient(115deg,transparent 30%,rgba(120,200,255,.28) 45%,rgba(255,200,120,.28) 55%,transparent 70%)}
+/* theme-switch glitch */
+body.glitching h1,body.glitching h2,body.glitching h3,body.glitching .rank{animation:aber .45s steps(4)}
+body.glitching .card,body.glitching .panel{animation:jit .45s steps(4)}
+@keyframes aber{0%{text-shadow:3px 0 #f0f,-3px 0 #0ff}50%{text-shadow:-4px 0 #f0f,4px 0 #0ff}100%{text-shadow:none}}
+@keyframes jit{0%{transform:translateX(2px)}50%{transform:translateX(-2px)}100%{transform:none}}
+@media(max-width:768px){
+  nav a{display:none}
+  nav{padding:6px 10px;gap:6px}
+  main{padding-bottom:110px}
+  #dock{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:30;gap:4px;padding:8px;border-radius:22px;background:rgba(18,21,27,.5);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  #dock a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;color:var(--tx);text-decoration:none;font:18px "Bebas Neue",Impact,sans-serif;letter-spacing:.08em;border-radius:14px}
+  #dock a#dpill{flex:2;flex-direction:column;line-height:1;background:rgba(255,30,66,.18)}
+  #dpill b{font-size:22px;color:var(--cr)}#dpill span{font:11px Inter,sans-serif;color:var(--mut);letter-spacing:.05em}
+  .chip,.btn,.tog,select{min-height:48px}
+  #grid .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+  #grid .card{flex:0 0 78%;scroll-snap-align:start}
+  #cg.screen.on{justify-content:flex-end;padding:0}
+  #cg .rm{width:100%;border-radius:24px 24px 0 0;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+  #cg .rm::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:currentColor;opacity:.35;margin:-8px auto 12px}
+}
+/* the page follows the pointer */
+#bg{transform:translate(calc(var(--px,0)*-20px),calc(var(--py,0)*-20px - var(--sy,0)*.03px)) scale(1.1);transition:transform .3s ease-out}
+canvas#fx{transform:translate(calc(var(--px,0)*-8px),calc(var(--py,0)*-8px))}
+.hero h1{transform:translate(calc(var(--px,0)*10px),calc(var(--py,0)*6px));transition:transform .2s ease-out}
+.clock{transform:translate(calc(var(--px,0)*-6px),calc(var(--py,0)*-4px));transition:transform .2s ease-out}
+#cur{position:fixed;left:0;top:0;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(31,157,98,.2),rgba(255,30,66,.09) 45%,transparent 70%);filter:blur(10px);will-change:transform}
+.bdg{position:relative}
+.panel::before,.card::before,.bdg::before,.opt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(240px circle at var(--mx,-999px) var(--my,-999px),rgba(255,255,255,.16),transparent 60%);opacity:0;transition:opacity .2s}
+.panel:hover::before,.card:hover::before,.bdg:hover::before,.opt:hover::before{opacity:1}
+.rev{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.rev.in{opacity:1;transform:none}
+@media (hover:none){#cur{display:none}}
+@media (prefers-reduced-motion:reduce){#bg,canvas#fx,.hero h1,.clock{transform:none!important}.rev{opacity:1;transform:none}}
+/* headline, pinned bar, light mode, tier dropdowns */
+.ask{font:italic 22px Inter,system-ui,sans-serif;letter-spacing:.12em;color:var(--mut);margin:6px 0 0}
+#pin{flex:1 0 100%;display:none;align-items:center;gap:10px;padding:4px 2px 0;font:12px Inter,system-ui,sans-serif;color:var(--mut)}
+#pcd{font:16px "Bebas Neue",Impact,sans-serif;letter-spacing:.08em;color:var(--cr);white-space:nowrap}
+.pbar{flex:1;height:6px;border-radius:3px;background:rgba(128,128,128,.28);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--cr);transition:width .5s}
+#ppct{font:16px "Bebas Neue",Impact,sans-serif;color:var(--tx)}
+#name{position:fixed;inset:0;z-index:35;overflow:auto}
+.fadein{animation:fi .5s ease both}@keyframes fi{from{opacity:0}to{opacity:1}}
+details.tier{margin:12px 0;border-radius:16px;overflow:hidden}
+summary.tn{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0;padding:12px 16px;background:rgba(24,28,34,.42);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.14);border-radius:16px}
+summary.tn::-webkit-details-marker{display:none}
+summary.tn::before{content:"▸";color:var(--cr);transition:transform .2s}
+details[open]>summary.tn::before{transform:rotate(90deg)}
+summary.tn em{font-style:normal;color:var(--emb);font:14px Inter,sans-serif}
+summary.tn small{flex:1 0 100%;color:var(--mut);font:12px Inter,sans-serif;letter-spacing:0}
+details.tier .grid{padding:10px 0 4px}
+#cardwrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+#cardwrap canvas{width:min(340px,92vw);height:auto;border-radius:16px;display:block}
+.tilt{display:block;overflow:visible}
+body.light{--ink:#eef0f4;--ink2:#ffffff;--steel:#e3e6ec;--steel2:#c3c9d4;--tx:#13161b;--mut:#566070;--cr:#d1103a;--em:#e5f3ec;--emb:#14804d;color-scheme:light}
+body.light::after{opacity:.35}
+body.light #bg::after{background:linear-gradient(rgba(238,240,244,.72),rgba(238,240,244,.88))}
+body.light nav{background:rgba(255,255,255,.62)}
+body.light .panel,body.light .card,body.light .bdg,body.light .opt,body.light .clock div,body.light .chip,body.light .tog,body.light summary.tn{background:rgba(255,255,255,.64);border-color:rgba(0,0,0,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 22px rgba(20,30,50,.12)}
+body.light .card.seen{background:linear-gradient(rgba(31,157,98,.2),rgba(255,255,255,.64))}
+body.light section>h2,body.light .tn,body.light h3{color:var(--tx)}
+body.light .hero h1{background:linear-gradient(#14161a,#4b5563);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.light .chip.on,body.light .chip:hover{color:var(--tx);background:rgba(209,16,58,.14)}
+body.light #dock{background:rgba(255,255,255,.72)}
+body.light input[type=text],body.light select,body.light textarea{background:#fff;color:var(--tx)}
+body.light .lore{color:#394150}
+body.light .trk:hover{background:var(--steel)}
+body.light .pbar{background:rgba(0,0,0,.12)}
+body.light .score .big,body.light .rank{color:var(--tx);color:color-mix(in srgb,var(--rc,#14161a) 45%,#000)}
+@media(max-width:768px){
+  nav .tog{min-height:34px;padding:4px 10px;font-size:11px}
+  #dock a{font-size:15px;letter-spacing:.03em;min-width:0;overflow:hidden;white-space:nowrap}
+  #dock a#dpill{flex:2.2}
+  .score .rank.big{font-size:clamp(28px,9vw,46px);word-break:break-word}
+  .score .big.n{font-size:48px}
+  .clock div{min-width:56px}
+}
+#pprog{display:none;flex:1;align-items:center;gap:10px}
+.ld td{padding:8px;vertical-align:top;font-size:13px}
+.ld tr.me td{background:rgba(255,30,66,.12);color:var(--tx)}
+@media(max-width:768px){#chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}#chips .chip{flex:0 0 auto}}
+</style>
+</head>
+<body class="safe">
+<div id="bg"></div>
+<canvas id="fx"></canvas>
+<div id="cur"></div>
+<div id="toast"></div>
+<div id="cg" class="screen" style="position:fixed;inset:0;background:rgba(7,8,10,.88);z-index:45;cursor:pointer"></div>
+
+<div id="intro" class="screen on">
+<canvas id="introc" style="position:fixed;inset:0;width:100%;height:100%;display:block"></canvas>
+</div>
+
+<div id="name" class="screen">
+<h1 style="font-size:54px">Identify Yourself</h1>
+<p style="color:var(--mut)">Enter your name to begin.</p>
+<input type="text" id="nm" maxlength="20" placeholder="Your name" autocomplete="off">
+<button class="btn" id="go">Enter the Multiverse</button>
+</div>
+
+<div id="app" style="display:none">
+<nav><a href="#top">Clock</a><a href="#plan">Plan</a><a href="#hub">Hub</a><a href="#badges">Badges</a><a href="#id">ID Card</a><a href="#quiz">Quiz</a><a href="#game">Event</a><a href="#board">Leaderboard</a><a href="#friends">Friends</a><span class="sp"></span><button class="tog" id="thm">Theme: Incursion</button><button class="tog" id="snd">Sound: off</button><button class="tog" id="rst">Reset progress</button><button class="tog" id="mode">Safe Mode: spoiler-free</button><div id="pin"><span id="pcd">--</span><div id="pprog"><div class="pbar"><i id="pfill"></i></div><b id="ppct">0%</b><span id="prank"></span></div></div></nav>
+<main id="top">
+<div class="hero">
+<p class="big" style="color:var(--cr);font-size:22px">Avengers: Doomsday arrives in</p>
+<div class="clock" id="clock"></div>
+<h1>Doom is coming</h1>
+<p class="ask">Are You Ready?</p>
+<p id="hi"></p>
+</div>
+<section><div class="panel score" id="score"></div></section>
+<section id="plan"><h2>Plan Your Watch</h2><div class="panel">
+<div class="row"><span>Mode</span><select id="pmode"><option value="time">Time Heist</option><option value="date">Doomsday Deadline</option><option value="wheel">Multiverse Roulette</option></select><span class="note" id="pscope"></span></div>
+<div id="pm-time"><div class="row"><span>I have</span><select id="bud"><option value="120">2 hours</option><option value="360">6 hours</option><option value="600" selected>10 hours</option><option value="1200">20 hours</option><option value="99999">the full saga</option></select><span>focused on</span><select id="pcat"><option value="any">the essentials</option><option value="lore">heavy multiversal lore</option><option value="avengers">the Avengers backbone</option><option value="action">pure action</option><option value="laughs">quick laughs</option><option value="setup">the latest setup</option></select><span class="note" id="tinfo"></span></div>
+<div id="trk" style="padding:2px 0"></div></div>
+<div id="pm-date"><div id="pn"></div></div>
+<div id="pm-wheel"><div class="row"><span>I want</span><select id="wv"><option value="any">anything</option><option value="lore">heavy multiversal lore</option><option value="action">pure action</option><option value="laughs">quick laughs</option><option value="avengers">the Avengers backbone</option><option value="setup">the latest setup</option></select><span>as</span><select id="wt"><option value="either">a film or a show</option><option value="film">a film</option><option value="show">a show</option></select><button class="btn" id="wspin" style="font-size:18px;padding:8px 18px">Spin</button></div><canvas id="wheelc" width="360" height="360" style="max-width:100%;display:block;margin:6px auto"></canvas><div id="wres" style="text-align:center"></div></div>
+<p class="note">Planning always works on the group you are on right now. Runtimes are rough estimates, and a title without a known runtime counts as 100 minutes. Where to watch varies by region.</p></div></section>
+<section id="hub"><h2>Your Tiers</h2>
+<div class="chips" id="chips"></div>
+<div id="grid"></div>
+<p class="note">Tap a card to mark it watched and ★ to add it to your top 3 favourites. Every tier can be opened to look at, and finishing a tier opens the next one for you. Your rank follows the tiers.</p></section>
+<section id="badges"><h2>Badges &amp; Character Tracks</h2><div class="bgrid" id="bd"></div></section>
+<section id="id"><h2>Clearance ID Card</h2>
+<div class="tilt" id="tilt"><div id="cardwrap"><canvas id="cardf" width="750" height="1050"></canvas><canvas id="cardb" width="750" height="1050"></canvas></div></div>
+<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="dlf" style="font-size:18px;padding:8px 18px">Download front (PNG)</button><button class="btn" id="dlb" style="font-size:18px;padding:8px 18px">Download back (PNG)</button><button class="btn" id="dlg" style="font-size:18px;padding:8px 18px">Download spinning card (GIF)</button></div><p class="note" id="gifmsg" style="text-align:center"></p></section>
+<section id="quiz"><h2>The Doom Gauntlet: Prove Your Worth to Latveria</h2><div class="panel" id="qz"></div></section>
+<section id="game"><h2>Marvel Event Mode</h2><div class="panel" id="gm"></div></section>
+<section id="board"><h2>Global Leaderboard</h2>
+<div class="panel" id="lb">Loading…</div>
+<p class="note" id="lbn"></p></section>
+<section id="friends"><h2>Friends</h2><div class="panel" id="fr"></div></section>
+<section id="theories"><h2>Fan Theories War Room</h2><div class="panel" id="th"></div></section>
+</main>
+<div id="dock"><a id="dpill" href="#id"><b id="dpct">0%</b><span id="drank"></span></a><a href="#hub">Hub</a><a href="#badges">Badges</a><a href="#id">Card</a><a href="#board">Board</a></div>
+</div>
+
+<script>
+// ---------- DATA ----------
+// title|date|kind(F film,S series,P special)|phase|minutes|priority(1 best,0 none)|tag|lore
+// tag: "" counts toward readiness, sh shorts, mu musical, rc retconned, cm comics, x not counted
+var RAW=[
+"Iron Man|May 2008|F|1|126|0||",
+"The Incredible Hulk|June 2008|F|1|112|0||",
+"Iron Man 2|May 2010|F|1|124|0||",
+"Thor|May 2011|F|1|115|0||",
+"Captain America: The First Avenger|July 2011|F|1|124|0||",
+"The Avengers|May 2012|F|1|143|2||The team forms; Loki’s scepter and the Tesseract become long-running threads.",
+"Iron Man 3|May 2013|F|2|130|0||",
+"Thor: The Dark World|Nov 2013|F|2|112|0||",
+"Captain America: The Winter Soldier|Apr 2014|F|2|136|0||",
+"Guardians of the Galaxy|Aug 2014|F|2|121|0||",
+"Avengers: Age of Ultron|May 2015|F|2|141|0||",
+"Ant-Man|July 2015|F|2|117|0||",
+"Captain America: Civil War|May 2016|F|3|147|2||The Avengers fracture.",
+"Doctor Strange|Nov 2016|F|3|115|0||",
+"Guardians of the Galaxy Vol. 2|May 2017|F|3|136|0||",
+"Spider-Man: Homecoming|July 2017|F|3|133|0||",
+"Thor: Ragnarok|Nov 2017|F|3|130|0||",
+"Black Panther|Feb 2018|F|3|134|0||",
+"Avengers: Infinity War|Apr 2018|F|3|149|1||Thanos wins half the universe.",
+"Ant-Man and the Wasp|July 2018|F|3|118|0||",
+"Captain Marvel|Mar 2019|F|3|124|0||",
+"Avengers: Endgame|Apr 2019|F|3|181|1||Time travel undoes the Snap; the multiverse question is born.",
+"Spider-Man: Far From Home|July 2019|F|3|129|0||",
+"WandaVision|Jan 2021|S|4|330|2||Wanda’s grief becomes the Scarlet Witch.",
+"The Falcon and the Winter Soldier|Mar 2021|S|4|300|0||",
+"Loki (Season 1)|June 2021|S|4|270|1||The TVA and the multiverse are revealed; Kang variant He Who Remains appears.",
+"Black Widow|July 2021|F|4|134|0||",
+"What If...? (Season 1)|Aug 2021|S|4|270|2||",
+"Shang-Chi and the Legend of the Ten Rings|Sept 2021|F|4|132|0||",
+"Eternals|Nov 2021|F|4|156|0||",
+"Hawkeye|Nov 2021|S|4|270|0||",
+"Spider-Man: No Way Home|Dec 2021|F|4|148|1||The multiverse breaks open; Peter’s identity is wiped from the world.",
+"Moon Knight|Mar 2022|S|4|300|0||",
+"Doctor Strange in the Multiverse of Madness|May 2022|F|4|126|1||Incursions and the Illuminati.",
+"Ms. Marvel|June 2022|S|4|240|0||",
+"Thor: Love and Thunder|July 2022|F|4|119|0||",
+"I Am Groot (Season 1)|Aug 2022|S|4|25|0||",
+"She-Hulk: Attorney at Law|Aug 2022|S|4|300|0||",
+"Werewolf by Night|Oct 2022|P|4|53|0||",
+"Black Panther: Wakanda Forever|Nov 2022|F|4|161|2||",
+"The Guardians of the Galaxy Holiday Special|Nov 2022|P|4|44|0||",
+"Ant-Man and the Wasp: Quantumania|Feb 2023|F|5|125|1||Kang the Conqueror arrives.",
+"Guardians of the Galaxy Vol. 3|May 2023|F|5|150|2||",
+"Secret Invasion|June 2023|S|5|300|0||",
+"Loki (Season 2)|Oct 2023|S|5|330|1||The timeline is saved and Loki’s role changes for good.",
+"The Marvels|Nov 2023|F|5|105|2||",
+"What If...? (Season 2)|Dec 2023|S|5|270|0||",
+"Echo|Jan 2024|S|5|215|0||",
+"X-Men ’97|Mar 2024|S|5|350|2||",
+"Deadpool & Wolverine|July 2024|F|5|128|1||",
+"Agatha All Along|Sept 2024|S|5|400|2||",
+"Your Friendly Neighborhood Spider-Man|Jan 2025|S|5|250|0||",
+"Captain America: Brave New World|Feb 2025|F|5|118|2||",
+"Daredevil: Born Again (Season 1)|Mar 2025|S|5|450|2||",
+"Thunderbolts*|May 2025|F|5|127|1||",
+"Ironheart|June 2025|S|5|300|0||",
+"The Fantastic Four: First Steps|July 2025|F|5|115|1||Doom is teased in the credits.",
+"Eyes of Wakanda|Aug 2025|S|5|120|0||",
+"Marvel Zombies|Sept 2025|S|5|120|0||",
+"Wonder Man|Jan 2026|S|5|320|0||",
+"Daredevil: Born Again (Season 2)|Mar 2026|S|6|400|0||",
+"Spider-Man: Brand New Day|July 2026|F|6|130|2||",
+"VisionQuest|Oct 2026|S|6|300|0||"
+];
+var D=RAW.map(function(r,i){var p=r.split("|");return{id:i,t:p[0],d:p[1],k:p[2],ph:+p[3],m:+p[4],pr:+p[5],tg:p[6]?p[6].split(","):[],tr:p[2]==="F"?1:2,lore:p[7]}});
+var LAST=D.length-1; // id of the last core row (Secret Wars)
+// ---- Spoiler notes (Full Lore mode), keyed by exact title. Titles without a note simply show none.
+var LORE={
+"Iron Man":"Tony Stark announces to the press that he is Iron Man.",
+"The Incredible Hulk":"Tony Stark tells General Ross a team is being assembled.",
+"Iron Man 2":"Tony’s palladium poisoning is cured with a new element; Fury recruits him as a consultant.",
+"Thor":"Loki learns he is a Frost Giant and lets go of Gungnir’s bridge into the void.",
+"Captain America: The First Avenger":"Steve crashes the Valkyrie into the Arctic and wakes in 2011.",
+"The Avengers":"Coulson is killed by Loki; Thanos is revealed as the mastermind in the mid-credits.",
+"Iron Man 3":"The Mandarin is revealed as an actor, Trevor Slattery; Tony destroys his suits.",
+"Thor: The Dark World":"Loki survives and is secretly ruling Asgard as Odin.",
+"Captain America: The Winter Soldier":"S.H.I.E.L.D. has been infiltrated by HYDRA; the Winter Soldier is Bucky.",
+"Guardians of the Galaxy":"Groot sacrifices himself to save the team, then regrows as a sapling.",
+"Avengers: Age of Ultron":"Vision is born; Quicksilver dies; Ultron is destroyed.",
+"Ant-Man":"Scott Lang takes up the mantle after shrinking into the Quantum Realm and back.",
+"Captain America: Civil War":"Tony learns Bucky killed his parents; the Avengers split apart.",
+"Doctor Strange":"Strange traps Dormammu in a time loop with the Eye of Agamotto.",
+"Guardians of the Galaxy Vol. 2":"Ego, Peter’s father, is destroyed; Yondu sacrifices himself.",
+"Spider-Man: Homecoming":"Peter turns down Tony’s offer to join the Avengers.",
+"Thor: Ragnarok":"Asgard is destroyed to stop Hela; the survivors flee on a ship.",
+"Black Panther":"Killmonger dies and T’Challa opens Wakanda to the world.",
+"Avengers: Infinity War":"Thanos snaps away half of all life.",
+"Ant-Man and the Wasp":"Scott is stranded in the Quantum Realm when the Snap hits Hank, Janet and Hope.",
+"Captain Marvel":"Carol Danvers regains her memories and her power; Fury’s pager is sent.",
+"Avengers: Endgame":"Tony sacrifices himself to defeat Thanos; Steve passes the shield to Sam.",
+"Spider-Man: Far From Home":"Mysterio reveals Peter’s identity to the world.",
+"WandaVision":"Wanda becomes the Scarlet Witch and turns to the Darkhold.",
+"The Falcon and the Winter Soldier":"Sam Wilson takes up the shield as Captain America.",
+"Loki (Season 1)":"Sylvie kills He Who Remains, which splinters the timeline into a multiverse.",
+"Black Widow":"Dreykov dies and Yelena is set on a path towards Clint.",
+"Shang-Chi and the Legend of the Ten Rings":"Wenwu dies; the Ten Rings send out a signal of their own.",
+"Eternals":"Tiamut emerges from Earth; Ikaris flies into the sun.",
+"Hawkeye":"Kingpin is revealed as the force behind the Tracksuit Mafia; Kate takes up the Hawkeye mantle.",
+"Spider-Man: No Way Home":"Doctor Strange’s spell makes the world forget Peter; Aunt May dies.",
+"Moon Knight":"Marc and Steven share the body with a third personality, Jake Lockley.",
+"Doctor Strange in the Multiverse of Madness":"Wanda, corrupted by the Darkhold, is the villain; she dies, and the Illuminati are slaughtered.",
+"Ms. Marvel":"Kamala is revealed to be a mutant.",
+"Thor: Love and Thunder":"Jane Foster dies and Thor adopts Gorr’s daughter.",
+"She-Hulk: Attorney at Law":"Jen breaks the fourth wall and confronts the studio’s own AI, K.E.V.I.N.",
+"Werewolf by Night":"Jack Russell is the werewolf; Ted the swamp monster goes free.",
+"Black Panther: Wakanda Forever":"T’Challa is dead; Shuri becomes the new Black Panther.",
+"Ant-Man and the Wasp: Quantumania":"Kang the Conqueror is introduced and defeated.",
+"Guardians of the Galaxy Vol. 3":"Rocket survives the High Evolutionary; Peter returns to Earth and Rocket takes over the team.",
+"Secret Invasion":"Rhodey has been a Skrull the whole time; Maria Hill is killed.",
+"Loki (Season 2)":"Loki becomes the keeper of the timeline as the God of Stories.",
+"The Marvels":"Carol, Monica and Kamala swap places whenever they use their powers; the mid-credits tease the Beast.",
+"X-Men ’97":"Genosha is destroyed by Sentinels in a shock midpoint.",
+"Deadpool & Wolverine":"Deadpool and a Wolverine variant save his timeline from being erased.",
+"Agatha All Along":"Billy Maximoff is revealed as Wiccan; Rio Vidal is Death.",
+"Captain America: Brave New World":"President Ross becomes Red Hulk.",
+"Daredevil: Born Again (Season 1)":"Wilson Fisk becomes Mayor of New York.",
+"Thunderbolts*":"Bob becomes the Void; the team is renamed the New Avengers.",
+"The Fantastic Four: First Steps":"Galactus arrives; Doom is revealed in the credits.",
+"Avengers: Endgame Encore (2026 theatrical re-release)":"Adds a new introduction, extra footage and a new post-credits scene, plus a first look at Avengers: Doomsday."
+};
+var EX=[ // [tags, kind, tier, [ "title|date" ... ]]  kind: F film, S series, P special, A animation, C comic, M stage/live, O short
+["pm,mv","F",5,["Captain America (1944 serial)|1944","Spider-Man (1978 Toei short)|1978","Howard the Duck|1986","The Punisher (1989)|1989","Captain America (1990)|1990","Blade|1998","X-Men|2000","Blade II|2002","Spider-Man (2002)|2002","Daredevil (2003)|2003","X2: X-Men United|2003","Hulk (2003)|2003","The Punisher (2004)|2004","Spider-Man 2|2004","Blade: Trinity|2004","Elektra|2005","Fantastic Four (2005)|2005","X-Men: The Last Stand|2006","Ghost Rider|2007","Spider-Man 3|2007","Fantastic Four: Rise of the Silver Surfer|2007"]],
+["pm,tv","S",5,["Spider-Man (1977 TV movie)|1977","The Incredible Hulk (1977 TV movie)|1977","The Return of the Incredible Hulk|1977","Dr. Strange (1978 TV movie)|1978","Captain America (1979 TV movie)|1979","Captain America II: Death Too Soon|1979","The Incredible Hulk Returns|1988","The Trial of the Incredible Hulk|1989","The Death of the Incredible Hulk|1990","Generation X|1996","Nick Fury: Agent of S.H.I.E.L.D.|1998","Man-Thing|2005"]],
+["sh","O",3,["Marvel One-Shot: The Consultant|Sept 2011","Marvel One-Shot: A Funny Thing Happened on the Way to Thor’s Hammer|Oct 2011","Marvel One-Shot: Item 47|Sept 2012","Marvel One-Shot: Agent Carter|Sept 2013","Marvel One-Shot: All Hail the King|Feb 2014","WHIH Newsfront (Season 1)|July 2015","WHIH Newsfront (Season 2)|Apr 2016","Team Thor|Aug 2016","Agents of S.H.I.E.L.D.: Slingshot|Dec 2016","Team Thor: Part 2|Feb 2017","Team Darryl|Feb 2018","Peter’s To-Do List|Sept 2019","The Daily Bugle shorts|2019–2022","I Am Groot (Season 2)|Sept 2023"]],
+["an","A",3,["What If...? (Season 3)|Dec 2024"]],
+["sp","P",3,["The Punisher: One Last Kill|May 2026"]],
+["mv","F",5,["X-Men Origins: Wolverine|2009","X-Men: First Class|2011","The Wolverine|2013","X-Men: Days of Future Past|2014","Deadpool|2016","X-Men: Apocalypse|2016","Logan|2017","Deadpool 2|2018","Dark Phoenix|2019","The New Mutants|2020","The Amazing Spider-Man|2012","The Amazing Spider-Man 2|2014","Venom|2018","Venom: Let There Be Carnage|2021","Morbius|2022","Madame Web|2024","Venom: The Last Dance|2024","Kraven the Hunter|2024"]],
+["sh","O",5,["No Good Deed (Deadpool 2 teaser)|2017","Deadpool and Korg React|2021"]],
+["tv","S",5,["Legion|2017–2019","The Gifted|2017–2019","Spider-Noir|May 2026"]],
+["mv,an","A",6,["Spider-Man: Into the Spider-Verse|2018","Spider-Man: Across the Spider-Verse|2023"]],
+["sh,an","A",6,["Spider-Ham: Caught in a Ham|2019","The Spider Within: A Spider-Verse Story|2023"]],
+["mv,rc","F",4,["Punisher: War Zone|2008","Ghost Rider: Spirit of Vengeance|2011","Fantastic Four (2015 reboot)|2015"]],
+["tv,rc,pm","S",4,["Spidey Super Stories|1974–1977","The Amazing Spider-Man (1977 TV)|1977–1979","The Incredible Hulk (1978 TV)|1978–1982","Spider-Man (Toei Japan)|1978–1979","Battle Fever J|1979","Mutant X|2001–2004","Blade: The Series|2006"]],
+["tv,rc","S",4,["Agents of S.H.I.E.L.D.|2013–2020","Agent Carter|2015–2016","Inhumans|2017","Runaways|2017–2019","Cloak & Dagger|2018–2019","Helstrom|2020","Daredevil (Netflix)|2015–2018","Jessica Jones|2015–2019","Luke Cage|2016–2018","Iron Fist|2017–2018","The Defenders|2017","The Punisher (Netflix)|2017–2019"]],
+["mu","M",7,["Spider-Man: Turn Off the Dark|2011–2014","Marvel Universe LIVE!|2014","Marvel Universe LIVE!: Age of Heroes|2017","Rogers: The Musical (Hawkeye)|Nov 2021","Rogers: The Musical (live, Disney California Adventure)|2023"]],
+["sp","M",7,["Iron Man Experience|2017","Guardians of the Galaxy – Mission: Breakout!|2017","Ant-Man and The Wasp: Nano Battle!|2019","Web Slingers: A Spider-Man Adventure|2021","Avengers: Quantum Encounter (Disney Cruise Line)|2022"]],
+["an","A",6,["Dracula: Sovereign of the Damned|1980","Kyoufu Densetsu Kaiki! Frankenstein|1981","Pryde of the X-Men|1989","Ultimate Avengers|2006","Ultimate Avengers 2: Rise of the Panther|2006","The Invincible Iron Man|2007","Doctor Strange: The Sorcerer Supreme|2007","Next Avengers: Heroes of Tomorrow|2008","Hulk Vs. Wolverine|2009","Hulk Vs. Thor|2009","Planet Hulk|2010","Thor: Tales of Asgard|2011","Iron Man: Rise of Technovore|2013","Phineas and Ferb: Mission Marvel|2013","Iron Man & Hulk: Heroes United|2013","Lego Marvel Super Heroes: Maximum Overload|2013","Avengers Confidential: Black Widow & Punisher|2014","Iron Man & Captain America: Heroes United|2014","Big Hero 6|2014","Lego Marvel Super Heroes: Avengers Reassembled!|2015","Marvel Super Hero Adventures: Frost Fight!|2015","Hulk: Where Monsters Dwell|2016","Lego: Guardians of the Galaxy: The Thanos Threat|2017","Lego: Black Panther: Trouble in Wakanda|2018","Lego: Spider-Man: Vexed by Venom|2019","Lego: Avengers: Climate Conundrum|2020","Lego: Avengers: Loki in Training|2021","Lego: Avengers: Time Twisted|2022","Lego: Avengers: Code Red|2023","Lego: Avengers: Mission Demolition|2024","Marvel Rising: Secret Warriors|2018","Marvel Rising: Chasing Ghosts|2019","Marvel Rising: Heart of Iron|2019","Marvel Rising: Battle of the Bands|2019","Marvel Rising: Operation Shuri|2019","Marvel Rising: Playing with Fire|2019"]],
+["an,tv","A",6,["The Marvel Super Heroes (1966)|1966","Spider-Man (1967 animated)|1967–1970","The Fantastic Four (1967 animated)|1967–1968","The New Fantastic Four|1978","Fred and Barney Meet the Thing|1979","Spider-Woman (animated)|1979–1980","Spider-Man (1981 animated)|1981–1982","Spider-Man and His Amazing Friends|1981–1983","The Incredible Hulk (1982 animated)|1982–1983","X-Men: The Animated Series|1992–1997","Fantastic Four (1994 animated)|1994–1996","Iron Man (1994 animated)|1994–1996","Spider-Man: The Animated Series|1994–1998","The Incredible Hulk (1996 animated)|1996–1997","Silver Surfer (animated)|1998","Spider-Man Unlimited|1999–2001","The Avengers: United They Stand|1999–2000","X-Men: Evolution|2000–2003","Spider-Man: The New Animated Series|2003","Fantastic Four: World’s Greatest Heroes|2006–2007","The Spectacular Spider-Man|2008–2009","Wolverine and the X-Men|2009","Iron Man: Armored Adventures|2009–2012","The Super Hero Squad Show|2009–2011","The Avengers: Earth’s Mightiest Heroes|2010–2012","Marvel Anime|2010–2011","Ultimate Spider-Man|2012–2017","Avengers Assemble|2013–2019","Hulk and the Agents of S.M.A.S.H.|2013–2015","Marvel Disk Wars: The Avengers|2014–2015","Guardians of the Galaxy (animated)|2015–2019","Marvel Future Avengers|2017–2018","Spider-Man (2017 animated)|2017–2020","Big Hero 6: The Series|2017–2021","M.O.D.O.K.|2021","Hit-Monkey|2021–2024","Spidey and His Amazing Friends|2021–present","Baymax!|2022","Moon Girl and Devil Dinosaur|2023–2025","Iron Man and His Awesome Friends|2025"]],
+["cm","C",8,["Amazing Spider-Man #249–251 (1984 prelude)|1984","Avengers #240–242 (1984 prelude)|1984","Captain America #292 (1984 prelude)|1984","Fantastic Four #265 (1984 prelude)|1984","The Incredible Hulk #293–294 (1984 prelude)|1984","Iron Man #181 (1984 prelude)|1984","New Mutants #13 (1984 prelude)|1984","The Thing #10 (1984 prelude)|1984","Uncanny X-Men #178–180 (1984 prelude)|1984","Marvel Super Heroes Secret Wars #1–12|1984","Secret Wars II #1–9|1985–1986","New Avengers: Illuminati (2006 one-shot and 2007 #1–5)|2006–2007","Dark Reign: Fantastic Four #1–5|2009","Fantastic Four #570–588, #600–611 and FF #1–23|2009–2012","Ultimate Doomsday: Ultimate Enemy, Mystery, Doom|2010–2011","Ultimate Comics: Ultimates #1–12|2011–2012","Avengers vs. X-Men #7–8 (optional)|2012","Avengers (2012) #1–17 and New Avengers (2013) #1–7: the Incursions begin|2012–2013","Infinity #1–6 with Avengers #18–23 and New Avengers #8–12|2013","Age of Ultron #10, Hunger, Cataclysm: Ultimates’ Last Stand, Survive!|2013–2014","Avengers #24–34 and New Avengers #13–23: Original Sin and the Great Society|2014","Avengers #35–44 and New Avengers #24–33: Time Runs Out|2014–2015","Free Comic Book Day 2015: Secret Wars #0|2015","Secret Wars (2015) #1–9|2015","Secret Wars tie-ins: Ultimate End, Siege, Thors, Old Man Logan, Ms. Marvel #16–19|2015"]],
+["sp","P",3,["Avengers: Endgame Encore (2026 theatrical re-release)|Sept 2026"]]
+];
+EX.forEach(function(g){g[3].forEach(function(r){var p=r.split("|");D.push({id:D.length,t:p[0],d:p[1],k:g[1],ph:0,m:0,pr:0,tg:g[0].split(","),tr:g[2],lore:""})})});
+D.forEach(function(x){if(LORE[x.t])x.lore=LORE[x.t]});
+var CORE=D.filter(function(x){return x.tg.length===0});
+var EXTRA=D.filter(function(x){return x.tg.length>0&&x.tg[0]!=="x"});
+// ---------- GROUPS: the six blocks of titles that the eight tiers are built from ----------
+// 1 Essentials = Rotten Tomatoes' "essential Marvel movies to watch before Avengers: Doomsday" list. Value = my priority for the time planner (1 = first).
+var ESS_T={"Captain America: The First Avenger":2,"The Avengers":2,"Avengers: Infinity War":1,"Avengers: Endgame":1,"Loki (Season 1)":1,"Shang-Chi and the Legend of the Ten Rings":3,"Spider-Man: No Way Home":1,"Doctor Strange in the Multiverse of Madness":1,"Black Panther: Wakanda Forever":2,"Loki (Season 2)":1,"Deadpool & Wolverine":1,"Captain America: Brave New World":2,"Thunderbolts*":1,"The Fantastic Four: First Steps":1,"VisionQuest":1,"X-Men":3,"X2: X-Men United":3};
+var GN=["","Essentials: the road to Doomsday","The rest of the MCU","Retconned","Pre-MCU & Other Worlds","Animation","Stage, Parks & Comics"];
+var GLABEL=["","Tiers 1–2","Tiers 3–4","Tier 5","Tier 6","Tier 7","Tier 8"];
+var GR=[null,[],[],[],[],[],[]],TN=GN;
+D.forEach(function(x){ // x.tr held the old tier; it now holds the group number
+  var g;
+  if(ESS_T[x.t]&&(x.tg.length===0||x.t==="X-Men"||x.t==="X2: X-Men United"))g=1;
+  else if(x.tg.length===0)g=2;
+  else if(x.tr===3)g=2;else if(x.tr===4)g=3;else if(x.tr===5)g=4;else if(x.tr===6)g=5;else g=6;
+  x.gr=g;x.tr=g;GR[g].push(x);
+  if(g===1){x.pr=ESS_T[x.t];if(x.t==="X-Men")x.m=104;if(x.t==="X2: X-Men United")x.m=134}
+});
+var MAIN=D.filter(function(x){return x.tg.length===0||x.gr===1}); // "main" titles for Tier 1: the core MCU list plus the essentials
+var AVS=[["Iron Man","#c8102e"],["Captain America","#2b5fd9"],["Thor","#c99a14"],["Hulk","#3fa34d"],["Black Widow","#8f1d2c"],["Spider-Man","#e23636"],["Doctor Strange","#8a3ffc"],["Black Panther","#6a5cff"]];
+// rank: [colour, congratulating character, line, [card character, fact]]
+var RK={
+"Civilian":["#f2f2f2","J. Jonah Jameson","That’s all you’ve watched? Get back to work, rookie!",["Foggy Nelson","Matt Murdock’s best friend and law partner in Nelson & Murdock."]],
+"Defender":["#8b929b","Daredevil","Not bad for a start. Keep watching, the city needs you.",["Luke Cage","A Hero for Hire whose unbreakable skin came from an experimental prison treatment."]],
+"Thunderbolt":["#d98a1f","Winter Soldier","You’re getting somewhere. Don’t stop now.",["Hawkeye","Clint Barton has no powers at all, yet has stood beside gods as an Avenger."]],
+"The Fantastic Four":["#4aa3ff","Johnny Storm","Flame on! Halfway there, don’t burn out now.",["The Thing","Ben Grimm was a test pilot and college football star before cosmic rays rewrote him."]],
+"The X-Men":["#f2c230","Cyclops","Nearly mission-ready. Eyes front.",["Apocalypse","En Sabah Nur is among the oldest mutants alive, with a life measured in millennia."]],
+"Avenger":["#ffcf4a","Thor","Mighty work! Come, we feast!",["Hercules","The Prince of Power, son of Zeus, has traded blows with the Hulk many times."]],
+"Watcher":["#7fd0ff","Uatu the Watcher","I have watched every timeline. Few have watched as much as you.",["Galactus","The Devourer of Worlds survives by consuming planets, with the Silver Surfer as his herald."]],
+"You Are Doom":["#1fd27a","Doctor Doom","Of course you came to me. All roads end in Doom.",["Molecule Man","Owen Reece can reshape matter itself and plays a key role in Hickman’s Secret Wars."]],
+"The Living Tribunal":["#9b6bff","The Living Tribunal","Your knowledge of Doom has been weighed, and the scales balance in your favour.",["Eternity","The living embodiment of the universe itself, far beyond any hero or villain."]],
+"The One Above All":["#fff3b0","The One Above All","You have seen beyond the veil. There is nothing above you but me.",["Franklin Richards","The reality-warping son of Reed and Sue, central to the end of the multiverse in Secret Wars."]]
+};
+var RORDER=["Unranked","Civilian","Defender","Thunderbolt","The Fantastic Four","The X-Men","Avenger","You Are Doom","Watcher","The Living Tribunal","The One Above All"];
+var ORDER=[[0,"Civilian"],[17,"Defender"],[34,"Thunderbolt"],[51,"The Fantastic Four"],[68,"The X-Men"],[85,"Avenger"]]; // six even steps across 0-100%
+// Uploaded media: bg = background slideshow, vid = intro video, ch = congratulating character image per rank name
+var A={bg:["/media/bg1.jpg","/media/bg2.jpg","/media/bg3.jpg","/media/bg4.jpg"],
+ snd:{ambient:"/media/ambient.mp3",tick:"/media/tick.mp3",tock:"/media/tock.mp3"},sndB64:false,
+ ch:{"Civilian":"/media/ch_civilian.jpg","Defender":"/media/ch_defender.jpg","Thunderbolt":"/media/ch_thunderbolt.jpg","The Fantastic Four":"/media/ch_torch.jpg","The X-Men":"/media/ch_cyclops.jpg","Avenger":"/media/ch_thor.jpg","Watcher":"/media/ch_watcher.jpg","You Are Doom":"/media/ch_doom2.jpg","The Living Tribunal":"/media/ch_tribunal.jpg","The One Above All":"/media/ch_oaa.jpg"}};
+var ST={name:"",av:0,seen:{},fav:[],safe:true};
+var KEY="doom-ready-v1",filter="all";
+
+// ---------- HELPERS ----------
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}pushBoard()}
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);for(var k in o)ST[k]=o[k]}}catch(e){}}
+function ini(n){return n.split(/[\s.]+/).filter(Boolean).slice(0,2).map(function(w){return w[0]}).join("").toUpperCase()}
+function avatar(i,sz){var a=AVS[i];return '<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="'+a[1]+'" stroke="#0008" stroke-width="2"/><text x="30" y="38" text-anchor="middle" font-family="Impact,sans-serif" font-size="22" fill="#fff">'+ini(a[0])+'</text></svg>'}
+function cnt(a){return a.filter(function(x){return ST.seen[x.id]}).length}
+function fmt(v){return String(Math.round(v*10)/10)}
+function tierDone(t){return D.filter(function(x){return x.tr===t}).every(function(x){return ST.seen[x.id]})}
+var lastDelta=0; // size of the last change, shown as a +x% pill
+function stats(){
+  // ranks follow the tiers; the percentage is titles ticked out of all titles, minus 2 points per missed quiz question
+  var n=cnt(D),base=n/D.length*100,main=cnt(MAIN),rest=cnt(GR[2]);
+  var failed=ST.quiz==null?0:10-ST.quiz/10;
+  var pct=Math.max(0,Math.round((base-2*failed)*10)/10);
+  function upTo(k){for(var t=1;t<=k;t++)if(!tierDone(t))return false;return true}
+  var essAll=tierDone(1);
+  var r="Unranked";if(main>=5)r="Civilian";                  // Tier 1: any 5 main titles
+  if(essAll)r="Defender";                                    // Tier 2: all essentials
+  if(essAll&&rest>=15)r="Thunderbolt";                       // Tier 3: essentials plus 15 other MCU titles
+  if(upTo(2))r="The Fantastic Four";                         // Tier 4: the full MCU
+  if(upTo(3))r="The X-Men";                                  // Tier 5: plus retconned
+  if(upTo(4))r="Avenger";                                    // Tier 6: plus pre-MCU and other worlds
+  if(upTo(5))r="You Are Doom";                               // Tier 7: plus animation
+  var all=upTo(6);if(all)r="Watcher";                        // Tier 8: plus stage, parks and comics = 100%
+  if(all&&ST.quiz!=null){if(ST.quiz>=70)r="The One Above All";else if(ST.quiz>=50)r="The Living Tribunal"}
+  var k=RK[r];
+  return{n:n,g:main,e:n-main,base:base,failed:failed,pct:pct,cp:Math.round(main/MAIN.length*100),unlock:all,inf:upTo(3),doom:upTo(5),rank:r,col:k[0],who:k[1],say:k[2],ch:k[3]};
+}
+
+// ---------- INTRO: a glitch that resolves into WELCOME (2 seconds) ----------
+var introDone=false;
+function startIntro(){
+  var c=$("introc"),x=c.getContext("2d"),W=0,H=0;
+  var calm=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches); // reduced motion: no glitch, just the word
+  function size(){var d=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+  size();
+  var word="WELCOME",fs=Math.min(W/7.5,120),gap=fs*.38,band=Math.max(fs*1.8,140);
+  function tint(col){ // the word drawn once per colour channel
+    var o=document.createElement("canvas");o.width=W;o.height=H;var q=o.getContext("2d");
+    q.font="300 "+fs+"px Inter,'Helvetica Neue',Arial,sans-serif";q.fillStyle=col;q.textBaseline="middle";
+    var ws=[],tw=0,i;for(i=0;i<word.length;i++){var w=q.measureText(word[i]).width;ws.push(w);tw+=w+(i<word.length-1?gap:0)}
+    var px=(W-tw)/2;for(i=0;i<word.length;i++){q.fillText(word[i],px,H/2);px+=ws[i]+gap}
+    return o;
+  }
+  var tR=tint("#ff2a4d"),tG=tint("#2dff9c"),tB=tint("#4f7bff"),tW=tint("#dbe8ff");
+  // fixed strips; only their sideways offsets change, and they glide between random targets instead of jumping
+  var top=H/2-band/2,strips=[],yy=top,N=0;
+  while(yy<top+band){var hh=6+Math.random()*band/7;strips.push({y:yy,h:Math.min(hh,top+band-yy),a:0,b:(Math.random()-.5)});yy+=hh;N++}
+  var t0=performance.now(),TOTAL=calm?1400:2000,FADE=500,last=0,fired=false;
+  function ease(k){k=Math.max(0,Math.min(1,k));return k*k*(3-2*k)}
+  (function frame(now){
+    var t=now-t0;
+    var g=calm?0:ease((t-80)/350)*(1-ease((t-900)/550)); // quiet start, glitch ramps in smoothly, then settles
+    if(now-last>110){last=now;strips.forEach(function(s2){s2.a=s2.b;s2.b=(Math.random()-.5)*(Math.random()<.5?1:.25)})}
+    var k=ease((now-last)/110);
+    x.globalCompositeOperation="source-over";x.globalAlpha=1;
+    var bg=x.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.7);bg.addColorStop(0,"#0b1a3a");bg.addColorStop(1,"#02040a");
+    x.fillStyle=bg;x.fillRect(0,0,W,H);
+    for(var i=0;i<40;i++){x.fillStyle="rgba(120,170,255,"+Math.random()*.07+")";x.fillRect(Math.random()*W,Math.random()*H,1+Math.random()*2,1+Math.random()*2)}
+    if(g>.02){
+      strips.forEach(function(r){var dx=(r.a+(r.b-r.a)*k)*g*W*.16,sp=g*10;x.globalCompositeOperation="lighter";
+        x.drawImage(tR,0,r.y,W,r.h,dx-sp,r.y,W,r.h);x.drawImage(tG,0,r.y,W,r.h,dx,r.y,W,r.h);x.drawImage(tB,0,r.y,W,r.h,dx+sp,r.y,W,r.h)});
+      x.globalCompositeOperation="source-over";x.globalAlpha=.3*g;
+      for(var j=0;j<6;j++){var r2=strips[(j*3+Math.floor(now/110))%N];x.fillStyle=["#e2512d","#33d17a","#8d63f0","#2cc9d8","#ffffff","#e2512d"][j];x.fillRect(0,r2.y,W*(.2+.4*((j*37)%10)/10),r2.h*.5)}
+      x.globalAlpha=1;
+    }
+    x.globalCompositeOperation="source-over";
+    x.globalAlpha=1-g*.6;x.shadowColor="#6fa8ff";x.shadowBlur=24*(1-g);x.drawImage(tW,0,0,W,H);x.shadowBlur=0;x.globalAlpha=1; // the clean word fades in as the glitch fades out
+    if(t>TOTAL-FADE-250){x.fillStyle="rgba(235,240,255,.8)";x.font="italic 13px Inter,Arial,sans-serif";x.textAlign="center";x.fillText("Welcome back, agent. Doom has been expecting you.",W/2,H/2+band/2+34)}
+    if(t>=TOTAL-FADE&&!fired){fired=true;endIntro()}                       // crossfade into the next screen
+    if(t<TOTAL)requestAnimationFrame(frame);
+  })(t0);
+  setTimeout(endIntro,TOTAL+1500); // safety net if the tab is throttled
+}
+function endIntro(){
+  if(introDone)return;introDone=true;
+  var el=$("intro");el.style.transition="opacity .5s ease";el.style.opacity="0";el.style.pointerEvents="none";
+  setTimeout(function(){el.style.display="none"},560);
+  if(ST.name){enterApp()}else{$("name").className="screen on fadein";$("nm").focus()}
+}
+
+// ---------- NAME ----------
+$("go").onclick=function(){var v=$("nm").value.trim();if(!v){$("nm").focus();return}ST.name=v;save();var nm=$("name");nm.style.transition="opacity .5s ease";nm.style.opacity="0";enterApp();setTimeout(function(){nm.className="screen";nm.style.opacity=""},520)};
+$("nm").onkeydown=function(e){if(e.key==="Enter")$("go").click()};
+
+// ---------- APP ----------
+function enterApp(){
+  $("app").style.display="block";$("app").classList.add("fadein");
+  document.body.classList.toggle("safe",ST.safe);
+  $("mode").textContent=ST.safe?"Safe Mode: spoiler-free":"Full Lore Mode";
+  $("mode").className="tog"+(ST.safe?"":" full");
+  $("hi").textContent="Welcome, "+ST.name+". Tick what you’ve watched.";
+  renderAll();initBoard();applyTheme();updatePin();
+}
+$("mode").onclick=function(){ST.safe=!ST.safe;save();enterApp()};
+// Reset needs two taps so it can't be hit by accident. It clears ticks, favourites and the quiz score, and keeps your name.
+var rstT;
+$("rst").onclick=function(){
+  var b=$("rst");
+  if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="Tap again to confirm";clearTimeout(rstT);rstT=setTimeout(function(){b.dataset.arm="";b.textContent="Reset progress"},4000);return}
+  clearTimeout(rstT);b.dataset.arm="";b.textContent="Reset progress";
+  ST.seen={};ST.fav=[];ST.tiers=[];ST.game=null;ST.evDone=[];delete ST.quiz;filter="all";fUnseen=false;qi=-1;qs=0;qa=0;ord=null;done=false;lastDelta=0;
+  save();renderAll();
+};
+
+// countdown: release date is a constant, edit here if it moves
+var TARGET=new Date("2026-12-18T00:00:00").getTime();
+var lastSec=-1;
+function tick(){
+  var d=Math.max(0,TARGET-Date.now()),s=Math.floor(d/1000);
+  var v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60],l=["Days","Hours","Min","Sec"];
+  $("pcd").textContent=d>0?v[0]+"D "+String(v[1]).padStart(2,"0")+"H "+String(v[2]).padStart(2,"0")+"M "+String(v[3]).padStart(2,"0")+"S":"IT HAS BEGUN";
+  $("clock").innerHTML=d>0?v.map(function(x,i){return"<div><b>"+String(x).padStart(2,"0")+"</b><span>"+l[i]+"</span></div>"}).join(""):'<div style="border-color:#fff"><b>The incursion has begun</b></div>';
+  if(d>0&&s!==lastSec){lastSec=s;playTick()}
+}
+setInterval(tick,1000);tick();
+
+function charImg(s,z){
+  if(A.ch[s.rank])return'<img src="'+A.ch[s.rank]+'" style="width:'+z+'px;height:'+z+'px;object-fit:cover;border-radius:50%;border:3px solid '+s.col+';box-shadow:0 0 18px '+s.col+';flex:none">';
+  return'<svg viewBox="0 0 60 60" style="width:'+z+'px;height:'+z+'px;flex:none"><circle cx="30" cy="30" r="27" fill="'+s.col+'"/><text x="30" y="38" text-anchor="middle" font-family="Impact,sans-serif" font-size="22" fill="#000">'+ini(s.who)+'</text></svg>';
+}
+function celebrate(s,old){
+  sfx(s.rank==="Defender"?"ping":/Avenger|Doom|Above/.test(s.rank)?"rumble":"click");buzz([60,30,60]);
+  var T=THEME[s.rank]||THEME.Civilian,i=RORDER.indexOf(s.rank),d=old?Math.round((s.pct-old.pct)*10)/10:0;
+  overlay('<div class="rm a-'+T.anim+'" style="--ac:'+T.ac+';background:'+T.bg+';color:'+T.tx+'"><div class="tele">[ASCENSION PROTOCOL // RANK '+String(i).padStart(2,"0")+' UNLOCKED]</div><div style="margin:10px 0">'+charImg(s,A.ch[s.rank]?170:110)+'</div><h1 style="font-size:50px">'+esc(s.rank)+'</h1><b>'+esc(s.who)+'</b><div class="quote">“'+esc(s.say)+'”</div><div class="pl2">READINESS: '+fmt(s.pct)+'% ('+(d>=0?"+":"")+fmt(d)+'%) · NEXT: '+esc((NEXTREQ[s.rank]||"").toUpperCase())+'</div><div class="foot"><button class="btn" id="rmd" style="font-size:18px;padding:8px 18px">View my card</button><button class="ghost" id="rmc">Continue</button></div></div>');
+}
+var prevPct=0,prevF1=0;
+function rollUp(el,a,b){var t0=performance.now();(function f(now){var k=Math.min(1,(now-t0)/700);el.textContent=fmt(a+(b-a)*(1-Math.pow(1-k,3)))+"%";if(k<1)requestAnimationFrame(f)})(t0)}
+function renderScore(){
+  var s=stats(),f1=Math.min(100,s.pct),mc=myChar(s);
+  var pill=lastDelta?'<span class="pill">'+(lastDelta>0?"+":"")+fmt(lastDelta)+'%</span>':"";lastDelta=0;
+  $("score").style.setProperty("--rc",s.col);
+  // the bar and number start at their previous values, then animate to the new ones
+  $("score").innerHTML='<div><div class="big n" id="pnum">'+fmt(prevPct)+'%</div>'+pill+'<div class="note">'+s.n+' / '+D.length+' titles watched</div></div>'+
+  '<div><div class="rank big">'+s.rank+'</div><div class="note">'+tierLabel(s.rank)+' · '+RAR[s.rank].toLowerCase()+'</div><div class="bar"><i id="b1" style="width:'+prevF1+'%"></i></div>'+
+  '<div class="note">Next: '+esc(NEXTREQ[s.rank])+' · your card character: '+esc(mc.name)+'</div>'+
+  '<div class="ch">'+charImg(s,A.ch[s.rank]?120:54)+'<div><b>'+esc(s.who)+'</b><div class="say">“'+esc(s.say)+'”</div></div></div>'+
+  (s.failed?'<div class="note" style="margin-top:6px">Missed quiz questions have cost you '+(s.failed*2)+' points.</div>':'')+'</div>';
+  var a=prevPct;
+  setTimeout(function(){var b1=$("b1");if(b1)b1.style.width=f1+"%"},30);
+  rollUp($("pnum"),a,s.pct);
+  prevPct=s.pct;prevF1=f1;
+  $("dpct").textContent=fmt(s.pct)+"%";$("drank").textContent=s.rank; // mobile dock
+  $("ppct").textContent=fmt(s.pct)+"%";$("prank").textContent=s.rank;$("pfill").style.width=f1+"%"; // pinned bar
+}
+
+function planGroup(){for(var g=1;g<=6;g++)if(!tierDone(g))return g;return 6}   // the group you are on
+function rt(x){return x.m||100}
+function planPool(){return GR[planGroup()].filter(function(x){return!ST.seen[x.id]})}
+function showPlan(){var m=ST.pmode||"time";["time","date","wheel"].forEach(function(k){var e=$("pm-"+k);if(e)e.style.display=k===m?"":"none"});$("pmode").value=m;$("pscope").textContent="Planning for: "+GN[planGroup()]}
+$("pmode").onchange=function(){ST.pmode=$("pmode").value;save();showPlan()};
+function renderTrack(){
+  var b=+$("bud").value,left=b,pick=[],cand=planPool(),cat=$("pcat").value;
+  if(cat!=="any"&&PCAT[cat])cand=cand.filter(function(x){return PCAT[cat].test(x.t)});
+  var pool=b>=99999?cand:cand.slice().sort(function(a,c){return(a.pr||9)-(c.pr||9)||a.id-c.id});
+  pool.forEach(function(x){if(rt(x)<=left){pick.push(x);left-=rt(x)}});
+  pick.sort(function(a,c){return a.id-c.id});
+  var tot=pick.reduce(function(a,x){return a+rt(x)},0);
+  $("tinfo").textContent=pick.length?pick.length+" titles · about "+(tot/60).toFixed(1)+" h":"";
+  $("trk").innerHTML=pick.length?pick.map(function(x,i){return'<div class="trk" data-id="'+x.id+'"><span class="n">'+(i+1)+'</span><span style="flex:1">'+esc(x.t)+'</span><span class="note">'+x.d+' · ~'+rt(x)+' min</span></div>'}).join(""):'<p style="padding:12px">Nothing left that fits. You’re clear for this group.</p>';
+}
+$("bud").onchange=renderTrack;$("pcat").onchange=renderTrack;
+$("trk").onclick=function(e){var el=e.target.closest(".trk");if(el)toggle(+el.dataset.id)};
+
+function card(x){
+  var seen=ST.seen[x.id],fav=ST.fav.indexOf(x.id)>-1,kind={F:"Film",S:"Series",P:"Special",A:"Animation",C:"Comic",M:"Stage / Live",O:"Short"}[x.k];
+  return'<div class="card'+(seen?" seen":"")+'" data-id="'+x.id+'"><div class="t">'+esc(x.t)+'</div><div class="m">'+kind+' · '+x.d+'</div>'+
+    (x.lore?'<div class="lore">'+esc(x.lore)+'</div>':"")+(seen?'<span class="tick">✔</span>':"")+'<span class="star'+(fav?" on":"")+'" data-fav="'+x.id+'">★</span></div>';
+}
+var openT={}; // the visitor's own open/closed choices per tier
+var FILTERS=[["ph1","Phase 1"],["ph2","Phase 2"],["ph3","Phase 3"],["ph4","Phase 4"],["ph5","Phase 5"],["ph6","Phase 6"],["movie","Movies"],["show","TV Shows"],["special","Specials & Shorts"],["retcon","Retconned"],["pre","Pre-MCU"],["anim","Animation"],["comic","Comics"],["stage","Stage & Parks"]];
+var fUnseen=false; // "Unseen Only" can be combined with one of the other filters
+function matchF(x){
+  if(fUnseen&&ST.seen[x.id])return false;
+  var f=filter,m=/^ph(\d)$/.exec(f),has=function(c){return x.tg.indexOf(c)>-1};
+  if(f==="all")return true;
+  if(m)return x.tg.length===0&&x.ph===+m[1];            // phases are the core MCU list
+  if(f==="movie")return x.k==="F";if(f==="show")return x.k==="S";if(f==="special")return x.k==="P"||x.k==="O";
+  if(f==="retcon")return has("rc");if(f==="pre")return has("pm");
+  if(f==="anim")return x.k==="A";if(f==="comic")return x.k==="C";if(f==="stage")return x.k==="M";
+  return true;
+}
+function renderHub(){
+  $("chips").innerHTML='<button class="chip'+(filter==="all"&&!fUnseen?" on":"")+'" data-f="all">All</button><button class="chip'+(fUnseen?" on":"")+'" data-f="unseen">Unseen Only</button>'+
+    FILTERS.map(function(f){return'<button class="chip'+(filter===f[0]?" on":"")+'" data-f="'+f[0]+'">'+f[1]+'</button>'}).join("");
+  var h="",first=0,t,active=filter!=="all"||fUnseen;
+  for(t=1;t<=6;t++)if(!tierDone(t)){first=t;break}              // the first unfinished group is open by default
+  for(t=1;t<=6;t++){
+    var items=GR[t],got=cnt(items),shown=items.filter(matchF),isOpen=active?shown.length>0:(openT[t]!=null?openT[t]:t===first);
+    h+='<details class="tier" data-t="'+t+'"'+(isOpen?' open':'')+'><summary class="tn">'+GLABEL[t]+' · '+GN[t]+'<span>'+got+' / '+items.length+(active?' · '+shown.length+' shown':'')+'</span>'+(got===items.length?'<em>cleared</em>':'')+'<small>'+TREQ[t]+'</small></summary><div class="grid">'+(shown.length?shown.map(card).join(""):'<p class="note" style="padding:8px 2px">Nothing in this group matches the filter.</p>')+'</div></details>';
+  }
+  $("grid").innerHTML=h;
+}
+$("grid").addEventListener("toggle",function(e){var d=e.target;if(d&&d.dataset&&d.dataset.t)openT[d.dataset.t]=d.open},true); // toggle does not bubble, so listen in the capture phase
+$("chips").onclick=function(e){var f=e.target.dataset.f;if(!f)return;if(f==="all"){filter="all";fUnseen=false}else if(f==="unseen")fUnseen=!fUnseen;else filter=filter===f?"all":f;renderHub()};
+$("grid").onclick=function(e){
+  var f=e.target.dataset.fav;
+  if(f!==undefined){f=+f;var i=ST.fav.indexOf(f);if(i>-1)ST.fav.splice(i,1);else{ST.fav.push(f);if(ST.fav.length>3)ST.fav.shift()}save();renderHub();drawCard();return}
+  var c=e.target.closest(".card");if(c)toggle(+c.dataset.id);
+};
+function toggle(id){
+  sfx("click");buzz(15);
+  var o=stats(),ob=earnedIds();
+  if(ST.seen[id])delete ST.seen[id];else ST.seen[id]=1;
+  save();var n=stats();lastDelta=Math.round((n.pct-o.pct)*10)/10;renderAll();
+  announce(o,n,ob);
+}
+// popups, in order: tier cleared, rank-up, then new badges
+function announce(o,n,ob){
+  var changed=false;
+  [1,2,3,4,5,6].forEach(function(t){if(tierDone(t)&&ST.tiers.indexOf(t)<0){ST.tiers.push(t);changed=true;tierOverlay(t);openT[t]=false;openT[t+1]=true}});
+  if(changed){save();renderHub()}
+  if(RORDER.indexOf(n.rank)>RORDER.indexOf(o.rank))celebrate(n,o);
+  var nb=earnedIds().filter(function(i){return ob.indexOf(i)<0});
+  if(nb.length)toast("Badge unlocked: "+nb.map(badgeName).join(", "));
+}
+function renderAll(){renderScore();renderPace();renderTrack();renderHub();renderBadges();showPlan();drawCard();renderQuiz();renderFriends();renderTheories();renderGame();}
+
+// ---------- POPUP QUEUE AND TOASTS ----------
+var OQ=[],OB=false;
+function overlay(html){OQ.push(html);if(!OB)nextOverlay()}
+function nextOverlay(){var g=$("cg");clearTimeout(g.t);if(!OQ.length){OB=false;g.className="screen";return}OB=true;g.innerHTML=OQ.shift();g.className="screen on";g.t=setTimeout(nextOverlay,7000)}
+$("cg").onclick=function(e){if(e.target.id==="rmd"){nextOverlay();var c=$("id");if(c&&c.scrollIntoView)c.scrollIntoView({behavior:"smooth"});return}nextOverlay()};
+var ty=0;
+$("cg").addEventListener("touchstart",function(e){ty=e.touches[0].clientY},{passive:true});
+$("cg").addEventListener("touchend",function(e){if(e.changedTouches[0].clientY-ty>70)nextOverlay()},{passive:true}); // swipe down to dismiss
+var toastT;function toast(m){var t=$("toast");t.textContent=m;t.className="on";clearTimeout(toastT);toastT=setTimeout(function(){t.className=""},3500)}
+
+// ---------- TIER UNLOCK MOMENTS ----------
+var TF=["","Doom forged his own armour after the accident that scarred his face.","His capital, Doomstadt, sits at the heart of Latveria, which he rules from Castle Doom.","His mother Cynthia, a sorceress, made a deal with Mephisto that haunted Doom for life.","Doombots, his robot doubles, have stood in for Doom himself many times.","Doom has stolen cosmic power twice: from the Beyonder in 1984 and from the Beyonders in 2015.","In 2015’s Secret Wars he ruled Battleworld as God Emperor Doom, with Doctor Strange as his Sheriff.","Doom once marched into Hell itself to try to free his mother from Mephisto.","Few in Marvel master both science and sorcery the way Doom does."];
+function tierOverlay(t){
+  overlay('<div class="seal"></div><h1 style="font-size:46px;color:var(--emb)">Group cleared</h1><div class="big" style="font-size:30px">'+esc(GN[t])+'</div>'+
+    (A.ch["You Are Doom"]?'<div style="margin:14px 0"><img src="'+A.ch["You Are Doom"]+'" style="width:130px;height:130px;object-fit:cover;border-radius:50%;border:3px solid var(--emb);box-shadow:0 0 18px var(--emb)"></div>':'')+
+    '<div class="say" style="max-width:460px">DOOM DOSSIER: '+esc(TF[t])+'</div>'+
+    (t<6?'<p class="note">Next up: '+esc(GN[t+1])+'.</p>':'<p class="note">Every group cleared. Your progress bar should read 100%.</p>'));
+}
+
+// ---------- PACE PLANNER ----------
+var DAY=86400000;
+function renderPace(){
+  var el=$("pn");if(!el)return;
+  var g=planGroup(),dv=ST.deadline||"2026-12-18";
+  var days=Math.max(0,Math.ceil((new Date(dv+"T23:59:59").getTime()-Date.now())/DAY));
+  var left=planPool(),mins=left.reduce(function(a,x){return a+rt(x)},0);
+  var head='<div class="row"><span>Finish “'+esc(GN[g])+'” by</span><input type="date" id="pdate" value="'+dv+'" style="background:var(--ink2);color:var(--tx);border:1px solid var(--steel2);padding:8px"></div>';
+  if(!left.length){el.innerHTML=head+'<p>This group is finished. Nothing left to plan.</p>';return}
+  var per=days?Math.ceil(mins/days):mins,pick=[],sum=0;
+  for(var i=0;i<left.length&&(sum<per||!pick.length);i++){pick.push(left[i]);sum+=rt(left[i])} // today's list is the next titles in release order until the daily target is met
+  el.innerHTML=head+'<div class="clock" style="justify-content:flex-start;margin:6px 0"><div><b>'+(Math.round(mins/6)/10)+'</b><span>HOURS LEFT</span></div><div><b>'+days+'</b><span>DAYS</span></div><div><b>'+per+'</b><span>MIN / DAY</span></div></div>'+
+   (days?'':'<p class="note">That date has passed, so this shows everything left for today.</p>')+
+   '<h3 style="font-size:24px;margin:8px 0">Today’s watch</h3>'+pick.map(function(x){return'<div class="trk" data-id="'+x.id+'"><span style="flex:1">'+esc(x.t)+'</span><span class="note">~'+rt(x)+' min</span></div>'}).join("")+
+   '<p class="note">Tap a title to mark it watched.</p>';
+}
+$("pn").onchange=function(e){if(e.target.id==="pdate"&&e.target.value){ST.deadline=e.target.value;save();renderPace()}};
+$("pn").onclick=function(e){var el=e.target.closest(".trk");if(el)toggle(+el.dataset.id)};
+
+// ---------- BADGES AND CHARACTER TRACKS ----------
+// a track is every CORE title whose name matches the pattern
+var TRACKS=[["Spider-Verse","Watch every MCU Spider-Man title",/Spider-Man/],["God of Thunder","Watch every Thor film",/Thor/],["Avengers Assembled","Watch the four Avengers films",/Avengers:|The Avengers/],["Star-Lord’s Crew","Watch every Guardians title",/Guardians/],["Iron Legacy","Watch the Iron Man films, Civil War and Ironheart",/Iron Man|Ironheart|Civil War/],["Shield Bearer","Follow Captain America’s story",/Captain America|Falcon and the Winter/],["Multiverse Hopper","Watch every multiverse-breaking title",/Loki|What If|Multiverse|Quantumania|No Way Home|Deadpool/],["Man Without Fear","Watch the Daredevil, Echo and Hawkeye titles",/Daredevil|Echo|Hawkeye/],["Magic Circle","Watch the sorcery titles",/Doctor Strange|WandaVision|Agatha/]];
+var BADGES=TRACKS.map(function(t){return{id:"t_"+t[0],name:t[0],desc:t[1],f:function(){var a=CORE.filter(function(x){return t[2].test(x.t)});return[cnt(a),a.length]}}});
+[["first","First Step","Tick your first title",function(s){return[Math.min(1,s.n),1]}],
+ ["half","Halfway There","Reach 50% overall",function(s){return[Math.min(s.pct,50),50]}],
+ ["ess","Road to Doomsday","Watch all 17 essentials",function(s){return[cnt(GR[1]),GR[1].length]}],
+ ["mcu","Full MCU","Watch the essentials and the rest of the MCU",function(s){return[cnt(GR[1])+cnt(GR[2]),GR[1].length+GR[2].length]}],
+ ["doom","You Are Doom","Clear tiers 1 to 7",function(s){return[s.doom?1:0,1]}],
+ ["watcher","The Watcher","Reach 100%",function(s){return[s.unlock?1:0,1]}],
+ ["quiz","Doom Scholar","Score 70% or more on the quiz",function(s){return[Math.min(ST.quiz||0,70),70]}]
+].forEach(function(m){BADGES.push({id:m[0],name:m[1],desc:m[2],f:function(){return m[3](stats())}})});
+// more badges: phases, groups, kinds, favourites and events
+(function(){
+  function corePh(n){return D.filter(function(x){return x.tg.length===0&&x.ph===n})}
+  function kind(k){return D.filter(function(x){return x.k===k})}
+  [[1,"Phase One: Assembled"],[2,"Phase Two: Age Of Ultron"],[3,"Phase Three: The Infinity Saga"],[4,"Phase Four: The Multiverse Opens"],[5,"Phase Five: Cracks In Reality"],[6,"Phase Six: Road To Doom"]].forEach(function(p){
+    BADGES.push({id:"ph"+p[0],name:p[1],desc:"Watch every Phase "+p[0]+" title",f:function(){var a=corePh(p[0]);return[cnt(a),a.length]}})});
+  [["gr3","Variant Hunter","Watch every retconned title",function(){return GR[3]}],["gr4","Multiverse Tourist","Watch every pre-MCU and other-worlds title",function(){return GR[4]}],["anim","Saturday Morning Hero","Watch every Marvel animation",function(){return GR[5]}],["comic","Page Turner","Read every comic on the list",function(){return kind("C")}],["stage","Curtain Call","See every stage show and park attraction",function(){return kind("M")}]].forEach(function(b){
+    BADGES.push({id:b[0],name:b[1],desc:b[2],f:function(){var a=b[3]();return[cnt(a),a.length]}})});
+  BADGES.push({id:"binge",name:"Binge Watcher",desc:"Watch 25 TV shows",f:function(){return[Math.min(cnt(kind("S")),25),25]}});
+  BADGES.push({id:"buff",name:"Film Buff",desc:"Watch 50 movies",f:function(){return[Math.min(cnt(kind("F")),50),50]}});
+  BADGES.push({id:"top3",name:"Top Three",desc:"Star three favourites",f:function(){return[Math.min(ST.fav.length,3),3]}});
+  BADGES.push({id:"gauntlet",name:"Gauntlet Survivor",desc:"Finish the Doom Gauntlet once",f:function(){return[ST.quiz!=null?1:0,1]}});
+  BADGES.push({id:"ev1",name:"Event Hero",desc:"Finish a Marvel event",f:function(){return[Math.min((ST.evDone||[]).length,1),1]}});
+  BADGES.push({id:"ev3",name:"Multiversal Veteran",desc:"Finish three different Marvel events",f:function(){return[Math.min((ST.evDone||[]).length,3),3]}});
+})();
+function earnedIds(){return BADGES.filter(function(b){var p=b.f();return p[1]>0&&p[0]>=p[1]}).map(function(b){return b.id})}
+function badgeName(id){return BADGES.filter(function(b){return b.id===id})[0].name}
+function renderBadges(){
+  $("bd").innerHTML=BADGES.map(function(b){var p=b.f(),ok=p[1]>0&&p[0]>=p[1];
+    return'<div class="bdg'+(ok?" ok":"")+'"><b>'+(ok?"★ ":"")+esc(b.name)+'</b><div class="note">'+esc(b.desc)+'</div><div class="bar"><i style="width:'+Math.min(100,p[0]/p[1]*100)+'%"></i></div><div class="note">'+Math.min(p[0],p[1])+' / '+p[1]+'</div></div>'}).join("");
+}
+
+// ---------- DOWNLOAD HELPERS ----------
+function saveBlob(b,name){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)}
+function saveCanvas(id,name){try{$(id).toBlob(function(b){saveBlob(b,name)})}catch(e){alert("Could not export the card on this device.")}}
+
+// ---------- FRIENDS ----------
+function renderFriends(){
+  var el=$("fr");if(!el)return;
+  var keep=($("fcode")||{}).value||"";
+  if(!dbRef){el.innerHTML='<p>Friends are not connected right now. Try again in a moment.</p>';return}
+  var fl=ST.friends||[];
+  var rows=lastRows.filter(function(r){return r.id===myId||fl.indexOf(r.code)>-1}).sort(function(a,b){return(+b.pct||0)-(+a.pct||0)});
+  var missing=fl.filter(function(c){return!lastRows.some(function(r){return r.code===c})});
+  el.innerHTML='<p>Your friend code: <b style="font-size:26px;letter-spacing:.2em;color:var(--cr)">'+esc(myCode)+'</b></p><p class="note">Send it to a friend, then add theirs here.</p>'+
+   '<div class="row"><input type="text" id="fcode" maxlength="6" placeholder="Friend code" style="width:170px;margin:0;font-size:16px;text-transform:uppercase"><button class="chip" id="fadd">Add friend</button></div>'+
+   '<table class="lb">'+rows.map(function(r,i){return'<tr class="'+(r.id===myId?"me":"")+'"><td>'+(i+1)+'</td><td>'+esc(r.name||"Agent")+(r.id===myId?" (you)":"")+'</td><td>'+esc(r.rank||"")+'</td><td class="big" style="font-size:26px">'+fmt(+r.pct||0)+'%</td><td>'+(r.id===myId?"":'<a data-rm="'+esc(r.code)+'" style="cursor:pointer;color:var(--mut)">remove</a>')+'</td></tr>'}).join("")+'</table>'+
+   (missing.length?'<p class="note">Not on the board yet: '+missing.map(function(c){return esc(c)+' <a data-rm="'+esc(c)+'" style="cursor:pointer">(remove)</a>'}).join(", ")+'</p>':'');
+  $("fcode").value=keep;
+}
+$("fr").onclick=function(e){
+  if(e.target.id==="fadd"){var v=$("fcode").value.trim().toUpperCase();if(v&&v!==myCode&&ST.friends.indexOf(v)<0){ST.friends.push(v);save();renderFriends()}return}
+  var rm=e.target.dataset.rm;if(rm){ST.friends=ST.friends.filter(function(c){return c!==rm});save();renderFriends()}
+};
+
+// ---------- RANK MODAL THEMES AND QUOTES ----------
+var THEME={"Civilian":{bg:"#F4F4F5",tx:"#111827",ac:"#111827",anim:"slam"},"Defender":{bg:"#1F242D",tx:"#E5E7EB",ac:"#B91C1C",anim:"ripple"},"Thunderbolt":{bg:"#14171C",tx:"#F3F4F6",ac:"#D97706",anim:"bars"},"The Fantastic Four":{bg:"linear-gradient(#E2E8F0,#CBD5E1)",tx:"#0F172A",ac:"#0284C7",anim:"sweep"},"The X-Men":{bg:"#0A1128",tx:"#F8FAFC",ac:"#EF4444",anim:"beam"},"Avenger":{bg:"#090A0F",tx:"#FACC15",ac:"#FF1E42",anim:"flash"},"Watcher":{bg:"#05050A",tx:"#C7D2FE",ac:"#818CF8",anim:"crack"},"You Are Doom":{bg:"#030504",tx:"#10B981",ac:"#10B981",anim:"flash"},"The Living Tribunal":{bg:"linear-gradient(#B45309,#FDE047)",tx:"#1C1917",ac:"#7C2D12",anim:"flash"},"The One Above All":{bg:"radial-gradient(#FFFBEB,#F59E0B)",tx:"#78350F",ac:"#F59E0B",anim:"light"}};
+var QUOTE={"Civilian":"Look at you, barely scraped past the headlines and you think you’re ready for Doomsday? Keep watching, kid. And if you spot that web-headed menace in the background, send me the footage!","Defender":"You’re starting to see the bigger picture, even in the dark. The streets are quieter now, which usually means something worse is coming. Stay sharp.","Thunderbolt":"Halfway there. Not bad. You’ve survived enough briefing rooms to hold your own when things go sideways. Just don’t expect anyone to play by the rules.","The Fantastic Four":"Okay, now we’re talking! You officially know enough multiversal science to not get vaporized in the first five minutes. Flame on, keep that streak burning!","The X-Men":"You’ve proven you can handle threats most people don’t even know exist. Stay focused, stay disciplined. Earth’s mightiest are going to need every ally they can get.","Avenger":"By Odin’s beard, you have endured the entire saga! Raise your mug, you stand ready among the mightiest heroes of the realm. Let Doom bring his worst!","Watcher":"I have observed every timeline, every forgotten reel, every alternate branch... and I have seen you watch them all. You now see the multiverse as I do.","You Are Doom":"Impressive. While others stumble blindly through fragments of history, you have mastered every detail. Bow before no one, except Doom.","The Living Tribunal":"Your knowledge has been weighed across the multiverse, and the scales hold true. Judgment is passed: you are fit to safeguard cosmic balance.","The One Above All":"There are no secrets left hidden from you, traveler. Every story, every shadow, every triumph, you have witnessed the whole tapestry. Go forth and shape what comes next."};
+Object.keys(QUOTE).forEach(function(r){RK[r][2]=QUOTE[r]});
+RK["Unranked"]=["#9ca3af","J. Jonah Jameson","Tick 5 core titles and I might take you seriously.",["",""]];
+THEME["Unranked"]=THEME["Civilian"];A.ch["Unranked"]=A.ch["Civilian"];
+// what the next rank needs, shown in the rank-up popup and the score panel
+var NEXTREQ={"Unranked":"any 5 main titles","Civilian":"all 17 essentials (Tier 2)","Defender":"15 more MCU titles (Tier 3)","Thunderbolt":"the full MCU (Tier 4)","The Fantastic Four":"every retconned title (Tier 5)","The X-Men":"all pre-MCU and other-worlds titles (Tier 6)","Avenger":"all animation (Tier 7)","You Are Doom":"stage, parks and comics (Tier 8)","Watcher":"50% on the Doom Gauntlet","The Living Tribunal":"70% on the Doom Gauntlet","The One Above All":"nothing: you are at the top"};
+var TREQ={1:"Any 5 main titles make you a Civilian (Tier 1). All 17 make you a Defender (Tier 2).",2:"15 of these, on top of the essentials, make you a Thunderbolt (Tier 3). All of them make you The Fantastic Four (Tier 4).",3:"Finish this group to become The X-Men (Tier 5).",4:"Finish this group to become an Avenger (Tier 6).",5:"Finish this group to become Doom (Tier 7).",6:"Finish this group to become the Watcher (Tier 8) and reach 100%."};
+var TIERNAME={"Unranked":"No tier yet","Civilian":"Tier 1","Defender":"Tier 2","Thunderbolt":"Tier 3","The Fantastic Four":"Tier 4","The X-Men":"Tier 5","Avenger":"Tier 6","You Are Doom":"Tier 7","Watcher":"Tier 8","The Living Tribunal":"Outerversal Tier","The One Above All":"Tier 0 (Boundless)"};
+function tierLabel(r){return TIERNAME[r]||""}
+
+// ---------- WATCH CATEGORIES (prep filter and the wheel) ----------
+var PCAT={lore:/Loki|What If|Multiverse of Madness|Quantumania|No Way Home|Deadpool & Wolverine|The Marvels|WandaVision/,avengers:/The Avengers|Age of Ultron|Civil War|Infinity War|Endgame|Winter Soldier/,action:/Black Panther|Shang-Chi|Winter Soldier|Infinity War|Endgame|Civil War|Ragnarok|Black Widow|Brave New World|Thunderbolts/,laughs:/Guardians|Ragnarok|Ant-Man|Deadpool|She-Hulk|Love and Thunder|Holiday|^Thor$/,setup:/Thunderbolts|Fantastic Four|Brave New World|Agatha|Daredevil: Born Again|Wonder Man|Brand New Day|VisionQuest|X-Men ’97/};
+
+// ---------- THEME AND SOUND ----------
+function applyTheme(){ // follows the device setting until the visitor picks one
+  var light=ST.mode==="light"||(ST.mode==null&&!!(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches));
+  document.body.classList.toggle("light",light);$("thm").textContent=light?"Light mode":"Dark mode";
+}
+$("thm").onclick=function(){ST.mode=document.body.classList.contains("light")?"dark":"light";save();applyTheme()};
+var AC=null,snd=false,AUD={},ambSrc=null,ambGain=null,tickFlip=0;
+function beep(f,d,v){if(!snd||!AC)return;var o=AC.createOscillator(),g=AC.createGain();o.type="square";o.frequency.value=f;g.gain.value=v||.02;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}
+// The background atmosphere and the countdown tick are recordings, decoded once and played through the Web Audio API.
+function loadSound(name){
+  if(AUD[name])return AUD[name];var url=A.snd&&A.snd[name];
+  AUD[name]=url?fetch(url).then(function(r){
+      if(!A.sndB64)return r.arrayBuffer();
+      return r.text().then(function(t){var bin=atob(t.trim()),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer}); // the Claude page stores the sounds as base64 text
+    }).then(function(b){return new Promise(function(res,rej){AC.decodeAudioData(b,res,rej)})}):Promise.reject(new Error("no sound"));
+  return AUD[name];
+}
+function startAmbient(){ // a seamless loop of the sci-fi atmosphere, faded in
+  loadSound("ambient").then(function(buf){
+    if(!snd||ambSrc)return;
+    ambSrc=AC.createBufferSource();ambSrc.buffer=buf;ambSrc.loop=true;
+    ambGain=AC.createGain();ambGain.gain.value=0;ambSrc.connect(ambGain);ambGain.connect(AC.destination);ambSrc.start();
+    ambGain.gain.linearRampToValueAtTime(.5,AC.currentTime+1.5);
+  }).catch(function(){});
+}
+function stopAmbient(){
+  if(!ambSrc)return;var s0=ambSrc,g=ambGain;ambSrc=null;ambGain=null;
+  try{g.gain.cancelScheduledValues(AC.currentTime);g.gain.setValueAtTime(g.gain.value,AC.currentTime);g.gain.linearRampToValueAtTime(0,AC.currentTime+.6);setTimeout(function(){try{s0.stop()}catch(e){}},700)}catch(e){try{s0.stop()}catch(e2){}}
+}
+function playTick(){ // called each time the countdown changes second: tick, tock, tick, tock...
+  if(!snd||!AC)return;
+  var name=(tickFlip++%2)?"tock":"tick";
+  loadSound(name).then(function(buf){if(!snd)return;var s0=AC.createBufferSource(),g=AC.createGain();s0.buffer=buf;g.gain.value=.8;s0.connect(g);g.connect(AC.destination);s0.start()}).catch(function(){});
+}
+$("snd").onclick=function(){
+  snd=!snd;$("snd").textContent="Sound: "+(snd?"on":"off");
+  if(snd){ // browsers only allow audio after a click, which is why this is a toggle
+    try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();startAmbient();["tick","tock"].forEach(function(n){loadSound(n).catch(function(){})})}
+    catch(e){snd=false;$("snd").textContent="Sound: unavailable"}
+  }else stopAmbient();
+};
+
+function sfx(k){ // muted unless the Sound toggle is on
+  if(!snd||!AC)return;var t=AC.currentTime,o,g;
+  if(k==="click"){beep(1800,.02,.04);beep(900,.04,.03)}
+  else if(k==="ping"){[0,.35].forEach(function(d,i){o=AC.createOscillator();g=AC.createGain();o.frequency.value=1100;g.gain.setValueAtTime(.08/(i+1),t+d);g.gain.exponentialRampToValueAtTime(.0001,t+d+.6);o.connect(g);g.connect(AC.destination);o.start(t+d);o.stop(t+d+.7)})}
+  else if(k==="rumble"){o=AC.createOscillator();g=AC.createGain();o.type="sawtooth";o.frequency.setValueAtTime(70,t);o.frequency.exponentialRampToValueAtTime(30,t+1.4);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+1.5);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+1.6)}
+}
+function buzz(ms){try{if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
+
+// ---------- WHAT TO WATCH NEXT WHEEL ----------
+function drawWheel(items,rot){
+  var c=$("wheelc"),x=c.getContext("2d"),n=items.length||1,sl=2*Math.PI/n,cols=["#1E2228","#0B2B1B"];
+  x.clearRect(0,0,360,360);x.save();x.translate(180,180);
+  for(var i=0;i<n;i++){
+    var a=rot+i*sl;x.beginPath();x.moveTo(0,0);x.arc(0,0,165,a,a+sl);x.closePath();x.fillStyle=cols[i%2];x.fill();x.strokeStyle="#3A414A";x.stroke();
+    if(items.length){x.save();x.rotate(a+sl/2);x.fillStyle="#fff";x.font="13px Inter,sans-serif";x.textAlign="right";x.fillText(items[i].t.slice(0,22),155,4);x.restore()}
+  }
+  x.restore();x.fillStyle="#FF1E42";x.beginPath();x.moveTo(170,2);x.lineTo(190,2);x.lineTo(180,28);x.closePath();x.fill();
+}
+function spinWheel(){
+  var v=$("wv").value,t=$("wt").value;
+  var pool=planPool().filter(function(x){return(v==="any"||PCAT[v].test(x.t))&&(t==="either"||(t==="film"?x.k==="F":x.k!=="F"))});
+  if(!pool.length){drawWheel([],0);$("wres").textContent="Nothing unwatched matches that mix. Try another.";return}
+  var pick=pool[Math.floor(Math.random()*pool.length)];
+  var items=[pick].concat(pool.filter(function(x){return x!==pick}).sort(function(){return Math.random()-.5}).slice(0,7)).sort(function(){return Math.random()-.5});
+  var idx=items.indexOf(pick),sl=2*Math.PI/items.length,end=2*Math.PI*5+(-Math.PI/2-(idx+.5)*sl),t0=performance.now();
+  $("wres").textContent="";
+  (function f(now){
+    var k=Math.min(1,(now-t0)/3500),e=1-Math.pow(1-k,3);drawWheel(items,end*e);
+    if(k<1)requestAnimationFrame(f);
+    else $("wres").innerHTML='<h3 style="font-size:28px;margin:8px 0">'+esc(pick.t)+'</h3><p class="note">'+pick.d+' · about '+rt(pick)+' min</p><button class="chip" data-id="'+pick.id+'">Mark as watched</button>';
+  })(t0);
+}
+$("wspin").onclick=spinWheel;
+$("wres").onclick=function(e){var id=e.target.dataset.id;if(id!==undefined){toggle(+id);$("wres").textContent="Marked. Spin again."}};
+
+// ---------- FAN THEORIES WAR ROOM ----------
+var theories=[],tvotes=[],SCALE=["Pure Madness","Wild Guess","Plausible","Strong Case","TVA Certified Canon"];
+function renderTheories(){
+  var el=$("th");if(!el)return;
+  var keep=($("tbox")||{}).value;
+  if(!dbRef){el.innerHTML='<p>The war room is not connected right now. Try again in a moment.</p>';return}
+  var rows=theories.map(function(t){var v=tvotes.map(function(d){return d["t_"+t.id]}).filter(function(n){return n>0}),sum=v.reduce(function(a,b){return a+b},0);return{t:t,n:v.length,avg:v.length?sum/v.length:0}}).sort(function(a,b){return b.avg-a.avg||b.n-a.n});
+  el.innerHTML='<p class="note">One prediction per person (you can edit yours), 160 characters. Everyone else rates it from “Pure Madness” to “TVA Certified Canon”. Keep it friendly: three reports hide a theory.</p><textarea id="tbox" maxlength="160" rows="2" placeholder="Your prediction for Avengers: Doomsday" style="width:100%;background:var(--ink2);color:var(--tx);border:1px solid var(--steel2);padding:10px;font:inherit"></textarea><button class="chip" id="tsend" style="margin:6px 0 12px">Post my prediction</button>'+
+   rows.map(function(r){var mine=ST.tv["t_"+r.t.id]||0;
+     return'<div style="border-top:1px solid var(--steel2);padding:10px 0"><div>'+esc(r.t.text)+'</div><div class="note">by '+esc(r.t.name||"Agent")+(r.t.id===myId?"":' · <a data-rep="'+esc(r.t.id)+'" style="cursor:pointer;text-decoration:underline">report</a>')+' · '+(r.n?SCALE[Math.round(r.avg)-1]+" ("+r.avg.toFixed(1)+" from "+r.n+")":"no votes yet")+'</div><div class="chips" style="margin:6px 0 0">'+SCALE.map(function(l,i){return'<button class="chip'+(mine===i+1?" on":"")+'" data-tv="'+r.t.id+'" data-s="'+(i+1)+'">'+l+'</button>'}).join("")+'</div></div>'}).join("");
+  var b=$("tbox");b.value=keep!==undefined?keep:(ST.myTheory||"");
+}
+$("th").onclick=function(e){
+  if(!dbRef||!myId)return;
+  if(e.target.id==="tsend"){var v=$("tbox").value.trim().slice(0,160);if(!v)return;ST.myTheory=v;save();dbRef.collection("theories").doc(myId).set({text:v}).then(function(){toast("Theory posted.");pullState()}).catch(function(e){toast(e.message)});return}
+  var rp=e.target.dataset.rep;if(rp){api("POST","/api/report",{id:rp}).then(function(){toast("Reported. Thank you.")}).catch(function(){});return}
+  var id=e.target.dataset.tv;if(id){ST.tv["t_"+id]=+e.target.dataset.s;save();dbRef.collection("tvotes").doc(myId).set(ST.tv).catch(function(){});renderTheories()}
+};
+
+// ---------- 3D TILT AND FOIL SHEEN ON THE ID CARD ----------
+var tl=$("tilt");
+function tiltTo(nx,ny){tl.style.transform="perspective(900px) rotateY("+nx*12+"deg) rotateX("+(-ny*12)+"deg)";tl.style.setProperty("--mx",50+nx*50+"%");tl.style.setProperty("--my",50+ny*50+"%")}
+tl.addEventListener("pointermove",function(e){var r=tl.getBoundingClientRect();tiltTo(((e.clientX-r.left)/r.width-.5)*2,((e.clientY-r.top)/r.height-.5)*2)});
+tl.addEventListener("pointerleave",function(){tl.style.transform=""});
+addEventListener("deviceorientation",function(e){if(e.gamma==null)return;tiltTo(Math.max(-1,Math.min(1,e.gamma/30)),Math.max(-1,Math.min(1,(e.beta-45)/30)))}); // phone gyroscope
+tl.addEventListener("click",function(){if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission().catch(function(){})});
+
+// ---------- QUIZ (all of Marvel, all about Doom) ----------
+// each row: question, options (first option is the correct one; order is shuffled when shown)
+var QZ=[
+["What is Doctor Doom’s real name?",["Victor von Doom","Viktor Davis","Vincent Drake","Victor Creed"]],
+["Which fictional country does Doom rule?",["Latveria","Genosha","Wakanda","Sokovia"]],
+["In which comic did Doom first appear?",["Fantastic Four #5","Avengers #1","Amazing Fantasy #15","X-Men #1"]],
+["Doom’s mother, a sorceress who made a deal with Mephisto, was named…",["Cynthia von Doom","Morgan le Fay","Valeria Richards","Agatha Harkness"]],
+["What are Doom’s robot duplicates called?",["Doombots","Sentinels","Ultron drones","Life Model Decoys"]],
+["What is the capital of Latveria?",["Doomstadt","Wundagore","Kamar-Taj","Madripoor"]],
+["In Hickman’s 2015 Secret Wars, who serves as Sheriff of Battleworld under God Emperor Doom?",["Doctor Strange","Reed Richards","Namor","Black Bolt"]],
+["In the original 1984 Secret Wars, whose power does Doom steal?",["The Beyonder","Galactus","Thanos","The Watcher"]],
+["Who played Victor Von Doom in the 2005 Fantastic Four film?",["Julian McMahon","Toby Kebbell","Tim Roth","Ioan Gruffudd"]],
+["Who is set to play Doom in the MCU’s Avengers: Doomsday?",["Robert Downey Jr.","Tom Hiddleston","Julian McMahon","Pedro Pascal"]]
+];
+var qi=-1,qs=0,qa=0,ord=null,done=false;
+function renderQuiz(){
+  var s=stats(),el=$("qz");
+  if(!s.unlock){el.innerHTML='<p>Locked. Reach 100% (clear all eight tiers) to unlock the Doom Gauntlet.</p>';return}
+  if(done){var p=qs*10,t=p>=70?"You earned The One Above All.":p>=50?"You earned The Living Tribunal.":"Not enough for a badge this time.";
+    el.innerHTML='<h3 style="font-size:34px">'+p+'%</h3><p>'+t+' Your best is '+ST.quiz+'%. Overall score now '+fmt(s.pct)+'%.</p><button class="btn" id="qgo">Try again</button>';
+    $("qgo").onclick=function(){done=false;qi=0;qs=0;qa=0;ord=null;renderQuiz()};return}
+  if(qi<0){el.innerHTML='<p>10 questions across all of Marvel, every one about Doom. 50% or more makes you The Living Tribunal, 70% or more The One Above All. Every question you miss takes 2 points off your overall percentage.</p><p class="note">Best score: '+(ST.quiz==null?"none yet":ST.quiz+"%")+'</p><button class="btn" id="qgo">Start quiz</button>';
+    $("qgo").onclick=function(){qi=0;qs=0;qa=0;ord=null;renderQuiz()};return}
+  var q=QZ[qi],miss=qa-qs;if(!ord)ord=[0,1,2,3].sort(function(){return Math.random()-.5});
+  el.innerHTML='<div class="panel" style="padding:10px;margin-bottom:12px"><b>Quiz score: '+(qs*10)+'%</b> · '+qs+' correct · '+miss+' missed · <span style="color:'+s.col+'">Overall: '+fmt(Math.max(0,s.base-2*miss))+'%</span></div>'+
+   '<p class="note">Question '+(qi+1)+' of '+QZ.length+'</p><h3 style="font-size:26px;margin-bottom:10px">'+esc(q[0])+'</h3>'+ord.map(function(o){return'<button class="chip" style="display:block;width:100%;margin:6px 0;text-align:left;padding:12px" data-o="'+o+'">'+esc(q[1][o])+'</button>'}).join("");
+}
+$("qz").onclick=function(e){
+  var o=e.target.dataset.o;if(o===undefined)return;
+  buzz(30);if(+o===0)qs++;qa++;qi++;ord=null;
+  if(qi>=QZ.length){var before=stats(),ob=earnedIds();done=true;ST.quiz=Math.max(ST.quiz==null?0:ST.quiz,qs*10);save();var now=stats();renderAll();announce(before,now,ob);return}
+  renderQuiz();
+};
+
+// QR encoder: QRCode for JavaScript, (c) 2009 Kazuhiko Arase, MIT license. "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
+var QRLib=(function(){var __m={};function __r(p){return __m[p.replace(/^\.\//,"")]}
+__m["QRMode"]=(function(){var module={exports:{}},require=__r;
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+return module.exports})();
+__m["QRErrorCorrectLevel"]=(function(){var module={exports:{}},require=__r;
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+return module.exports})();
+__m["QRMaskPattern"]=(function(){var module={exports:{}},require=__r;
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+return module.exports})();
+__m["QRMath"]=(function(){var module={exports:{}},require=__r;
+var QRMath = {
+	glog : function(n) {
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		return QRMath.LOG_TABLE[n];
+	},
+	gexp : function(n) {
+		while (n < 0) {
+			n += 255;
+		}
+		while (n >= 256) {
+			n -= 255;
+		}
+		return QRMath.EXP_TABLE[n];
+	},
+	EXP_TABLE : new Array(256),
+	LOG_TABLE : new Array(256)
+};
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+module.exports = QRMath;
+
+return module.exports})();
+__m["QRPolynomial"]=(function(){var module={exports:{}},require=__r;
+var QRMath = require('./QRMath');
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+	var offset = 0;
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+QRPolynomial.prototype = {
+	get : function(index) {
+		return this.num[index];
+	},
+	getLength : function() {
+		return this.num.length;
+	},
+	multiply : function(e) {
+		var num = new Array(this.getLength() + e.getLength() - 1);
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+		return new QRPolynomial(num, 0);
+	},
+	mod : function(e) {
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+		var num = new Array(this.getLength() );
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+module.exports = QRPolynomial;
+
+return module.exports})();
+__m["QRBitBuffer"]=(function(){var module={exports:{}},require=__r;
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+QRBitBuffer.prototype = {
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	getLengthInBits : function() {
+		return this.length;
+	},
+	putBit : function(bit) {
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+		this.length++;
+	}
+};
+module.exports = QRBitBuffer;
+
+return module.exports})();
+__m["QR8bitByte"]=(function(){var module={exports:{}},require=__r;
+var QRMode = require('./QRMode');
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+QR8bitByte.prototype = {
+	getLength : function() {
+		return this.data.length;
+	},
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+module.exports = QR8bitByte;
+
+return module.exports})();
+__m["QRRSBlock"]=(function(){var module={exports:{}},require=__r;
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+QRRSBlock.RS_BLOCK_TABLE = [
+	// L
+	// M
+	// Q
+	// H
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+	var length = rsBlock.length / 3;
+	var list = [];
+	for (var i = 0; i < length; i++) {
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	return list;
+};
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+module.exports = QRRSBlock;
+
+return module.exports})();
+__m["QRUtil"]=(function(){var module={exports:{}},require=__r;
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+var QRUtil = {
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+    getBCHDigit : function(data) {
+        var digit = 0;
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+        return digit;
+    },
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+    getMask : function(maskPattern, i, j) {
+        switch (maskPattern) {
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+        var a = new QRPolynomial([1], 0);
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+        return a;
+    },
+    getLengthInBits : function(mode, type) {
+        if (1 <= type && type < 10) {
+            // 1 - 9
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+        } else if (type < 27) {
+            // 10 - 26
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+        } else if (type < 41) {
+            // 27 - 40
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+    getLostPoint : function(qrCode) {
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+        // LEVEL1
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount; col++) {
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+                for (var r = -1; r <= 1; r++) {
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+                    for (var c = -1; c <= 1; c++) {
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+        // LEVEL2
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+        // LEVEL3
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+        // LEVEL4
+        var darkCount = 0;
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+        return lostPoint;       
+    }
+};
+module.exports = QRUtil;
+
+return module.exports})();
+__m["index"]=(function(){var module={exports:{}},require=__r;
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+QRCode.prototype = {
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	makeImpl : function(test, maskPattern) {
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		for (var row = 0; row < this.moduleCount; row++) {
+			this.modules[row] = new Array(this.moduleCount);
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+		this.mapData(this.dataCache, maskPattern);
+	},
+	setupPositionProbePattern : function(row, col)  {
+		for (var r = -1; r <= 7; r++) {
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			for (var c = -1; c <= 7; c++) {
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	getBestMaskPattern : function() {
+		var minLostPoint = 0;
+		var pattern = 0;
+		for (var i = 0; i < 8; i++) {
+			this.makeImpl(true, i);
+			var lostPoint = QRUtil.getLostPoint(this);
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+		return pattern;
+	},
+	createMovieClip : function(target_mc, instance_name, depth) {
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+		this.make();
+		for (var row = 0; row < this.modules.length; row++) {
+			var y = row * cs;
+			for (var col = 0; col < this.modules[row].length; col++) {
+				var x = col * cs;
+				var dark = this.modules[row][col];
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		return qr_mc;
+	},
+	setupTimingPattern : function() {
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	setupPositionAdjustPattern : function() {
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		for (var i = 0; i < pos.length; i++) {
+			for (var j = 0; j < pos.length; j++) {
+				var row = pos[i];
+				var col = pos[j];
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				for (var r = -2; r <= 2; r++) {
+					for (var c = -2; c <= 2; c++) {
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	setupTypeNumber : function(test) {
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	setupTypeInfo : function(test, maskPattern) {
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+			mod = (!test && ( (bits >> v) & 1) === 1);
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	},
+	mapData : function(data, maskPattern) {
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+			if (col === 6) col--;
+			while (true) {
+				for (var c = 0; c < 2; c++) {
+					if (this.modules[row][col - c] === null) {
+						var dark = false;
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+						if (mask) {
+							dark = !dark;
+						}
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+				row += inc;
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+	}
+};
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	var buffer = new QRBitBuffer();
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+	// padding
+	while (true) {
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+QRCode.createBytes = function(buffer, rsBlocks) {
+	var offset = 0;
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	for (var r = 0; r < rsBlocks.length; r++) {
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		dcdata[r] = new Array(dcCount);
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+	}
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+	var data = new Array(totalCodeCount);
+	var index = 0;
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+	return data;
+};
+module.exports = QRCode;
+
+return module.exports})();
+return __m["index"]})();
+
+// ---------- YOUR CARD CHARACTER ----------
+// every rank has a pool of characters at that power level; your name picks one, so you always get the same one.
+// Characters without artwork are only used once artwork is added (A.art[name] = image address), so no card shows a blank portrait.
+var POOL={
+"Civilian":[["J. Jonah Jameson","Publisher of the Daily Bugle and Spider-Man’s loudest critic.","Get me pictures of Spider-Man!"],["Ben Parker","Peter Parker’s uncle, whose words became Spider-Man’s guiding rule.","With great power comes great responsibility."]],
+"Defender":[["Daredevil","Matt Murdock is a blind lawyer whose other senses are heightened beyond human limits.",null],["Luke Cage","A Hero for Hire with unbreakable skin.","Sweet Christmas!"],["Spider-Man","Peter Parker is a street-level hero with spider powers.","Your friendly neighborhood Spider-Man."]],
+"Thunderbolt":[["Winter Soldier","Bucky Barnes was Steve Rogers’ best friend, later a brainwashed assassin.","I knew him."],["Hawkeye","Clint Barton has no powers, yet stands beside gods as an Avenger.","I see better from a distance."],["Black Widow","Natasha Romanoff is a former spy turned Avenger.","I’ve got red in my ledger."]],
+"The Fantastic Four":[["Johnny Storm","The Human Torch can burst into flame and fly.","Flame on!"],["The Thing","Ben Grimm was a test pilot before cosmic rays turned him to living rock.","It’s clobberin’ time!"],["Black Panther","T’Challa is the king of Wakanda.","Wakanda forever!"]],
+"The X-Men":[["Cyclops","Scott Summers leads the X-Men; his optic blasts need a visor to control.",null],["Wolverine","Logan has bone claws and a rapid healing factor.","I’m the best there is at what I do."],["Deadpool","Wade Wilson is the Merc with a Mouth.","Maximum effort!"]],
+"Avenger":[["Thor","The Asgardian God of Thunder.","Bring me Thanos!"],["Captain America","Steve Rogers is a super-soldier from the 1940s.","I can do this all day."],["Iron Man","Tony Stark is a genius inventor in a powered suit.","I am Iron Man."],["Doctor Strange","Stephen Strange is Earth’s Sorcerer Supreme.","By the Hoary Hosts of Hoggoth!"],["Hulk","Bruce Banner’s rage-fuelled alter ego.","Hulk smash!"]],
+"You Are Doom":[["Doctor Doom","Victor von Doom is a genius sorcerer-scientist and the ruler of Latveria.",null],["Captain Marvel","Carol Danvers is a cosmic-powered Avenger.","Higher. Further. Faster."],["Scarlet Witch","Wanda Maximoff is a reality-warping sorceress.","No more mutants."],["Thanos","The Mad Titan.","I am inevitable."]],
+"Watcher":[["Uatu the Watcher","An immortal cosmic observer sworn not to interfere.",null],["Galactus","The Devourer of Worlds survives by consuming planets.",null],["Silver Surfer","Galactus’s former herald, riding a cosmic surfboard.",null]],
+"The Living Tribunal":[["The Living Tribunal","A three-faced cosmic judge of the multiverse.",null],["Eternity","The living embodiment of the universe itself.",null]],
+"The One Above All":[["The One Above All","The supreme being of Marvel’s cosmology.",null],["Franklin Richards","A reality-warping child of Reed and Sue Richards.",null],["The Beyonder","A being from beyond the multiverse.",null]]};
+POOL["Unranked"]=POOL["Civilian"];
+// the artwork we have so far: the ten congratulating characters
+function charArt(name){
+  if(A.art&&A.art[name])return A.art[name];
+  var m={"J. Jonah Jameson":"Civilian","Daredevil":"Defender","Winter Soldier":"Thunderbolt","Johnny Storm":"The Fantastic Four","Cyclops":"The X-Men","Thor":"Avenger","Doctor Doom":"You Are Doom","Uatu the Watcher":"Watcher","The Living Tribunal":"The Living Tribunal","The One Above All":"The One Above All"};
+  return m[name]?A.ch[m[name]]:null;
+}
+function nameHash(){var h=0,n=ST.name||"agent";for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%100000;return h}
+function myChar(s){
+  var pool=POOL[s.rank]||POOL.Civilian,withArt=pool.filter(function(c){return charArt(c[0])}),use=withArt.length?withArt:pool,c=use[nameHash()%use.length];
+  return{name:c[0],fact:c[1],quote:c[2],img:charArt(c[0])};
+}
+var IMGS={};
+function getImg(url){if(!url)return null;var e=IMGS[url];if(!e){e=IMGS[url]={img:new Image(),ok:false};e.img.onload=function(){e.ok=true;drawCard()};e.img.src=url}return e.ok?e.img:null}
+
+// ---------- CARD LOOK ----------
+var RCOL={"Unranked":"#9CA3AF","Civilian":"#E5E7EB","Defender":"#FF5A5F","Thunderbolt":"#FFB020","The Fantastic Four":"#38BDF8","The X-Men":"#FACC15","Avenger":"#FF1E42","You Are Doom":"#34D399","Watcher":"#A5B4FC","The Living Tribunal":"#C084FC","The One Above All":"#FDE68A"};
+var CROPB={"Thor":.13}; // trim the bottom of a portrait (hides the watermark on the supplied Thor image)
+var RAR={"Unranked":"UNRANKED","Civilian":"VERY COMMON","Defender":"COMMON","Thunderbolt":"UNCOMMON","The Fantastic Four":"RARE","The X-Men":"VERY RARE","Avenger":"EPIC","You Are Doom":"LEGENDARY","Watcher":"MYTHIC","The Living Tribunal":"OUTERVERSAL","The One Above All":"BOUNDLESS"};
+var STAMP={"Unranked":"VISITOR PASS","Civilian":"THE DAILY BUGLE · PRESS PASS","Defender":"HELL’S KITCHEN PRECINCT","Thunderbolt":"CLASSIFIED DOSSIER","The Fantastic Four":"BAXTER BUILDING SECURITY","The X-Men":"CEREBRO CLEARANCE","Avenger":"AVENGERS INITIATIVE","You Are Doom":"PROPERTY OF LATVERIA","Watcher":"THE WATCHER’S ARCHIVE","The Living Tribunal":"THE LIVING TRIBUNAL","The One Above All":"THE ONE ABOVE ALL"};
+// the address the QR code opens. In the Claude page it is the share link; on your own domain it is that site.
+var ARTIFACT_URL="https://claude.ai/artifact/7GqLpJL7NZTtWEh18NdHtY";
+function siteUrl(){try{if(/^https?:$/.test(location.protocol)&&location.host&&!/claude\.(ai|com)|claudeusercontent\./i.test(location.host))return location.origin+location.pathname}catch(e){}return ARTIFACT_URL}
+function qrFor(url){for(var v=3;v<=10;v++){try{var q=new QRLib(v,0);q.addData(url);q.make();return q}catch(e){}}return null}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function hudPath(x,a,b,w,h,c){x.beginPath();x.moveTo(a+c,b);x.lineTo(a+w-c,b);x.lineTo(a+w,b+c);x.lineTo(a+w,b+h-c);x.lineTo(a+w-c,b+h);x.lineTo(a+c,b+h);x.lineTo(a,b+h-c);x.lineTo(a,b+c);x.closePath()}
+function tree(x,px,py,len,ang,d){
+  if(d===0||len<8){x.beginPath();x.arc(px,py,5,0,7);x.fill();return}
+  var nx=px+Math.cos(ang)*len,ny=py+Math.sin(ang)*len;
+  x.lineWidth=d*1.6;x.beginPath();x.moveTo(px,py);x.lineTo(nx,ny);x.stroke();
+  tree(x,nx,ny,len*.76,ang-.45+(d%2)*.1,d-1);tree(x,nx,ny,len*.76,ang+.45-(d%2)*.1,d-1);
+}
+function varId(){var h=0,n=ST.name||"agent";for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%999999937;
+  function p(v){return String(v%1000000).padStart(6,"0")}return"414-"+p(h)+"-"+p(Math.floor(h/7)+401220)}
+function wrap(x,t,maxw){var w=t.split(" "),l=[],c="";w.forEach(function(a){var n=c?c+" "+a:a;if(x.measureText(n).width>maxw&&c){l.push(c);c=a}else c=n});l.push(c);return l}
+var CF="'Bebas Neue','Arial Narrow',Impact,sans-serif";
+function fit(x,t,maxw,size,min){x.font=size+"px "+CF;while(x.measureText(t).width>maxw&&size>(min||14)){size-=2;x.font=size+"px "+CF}}
+function lbPos(){
+  var rows=lastRows.slice().sort(function(a,b){return(+b.pct||0)-(+a.pct||0)}),i=rows.findIndex(function(r){return r.id===myId});
+  return i<0?"—":"#"+(i+1)+" of "+rows.length;
+}
+function drawFront(c){
+  var x=c.getContext("2d"),W=750,H=1050,s=stats(),col=RCOL[s.rank],INK="#0c0c0c",ch=myChar(s);
+  x.clearRect(0,0,W,H);x.textAlign="left";
+  rr(x,0,0,W,H,36);x.fillStyle=col;x.fill();
+  x.save();rr(x,0,0,W,H,36);x.clip();x.fillStyle=INK;x.beginPath();x.moveTo(0,820);x.lineTo(300,820);x.lineTo(350,770);x.lineTo(W,770);x.lineTo(W,H);x.lineTo(0,H);x.closePath();x.fill();x.restore();
+  // portrait window
+  var ax=44,ay=118,aw=W-88,ah=652;
+  x.save();hudPath(x,ax,ay,aw,ah,38);x.clip();
+  var im=getImg(ch.img);
+  if(im){var cb=CROPB[ch.name]||0,sh=im.height*(1-cb),sc=Math.max(aw/im.width,ah/sh);x.drawImage(im,0,0,im.width,sh,ax+(aw-im.width*sc)/2,ay+(ah-sh*sc)/2,im.width*sc,sh*sc)}
+  else{var g=x.createLinearGradient(0,ay,0,ay+ah);g.addColorStop(0,"rgba(0,0,0,.15)");g.addColorStop(1,"rgba(0,0,0,.45)");x.fillStyle=g;x.fillRect(ax,ay,aw,ah);
+    x.fillStyle="rgba(0,0,0,.35)";x.font="340px "+CF;x.textAlign="center";x.fillText(ini(ch.name),W/2,ay+ah/2+120);x.textAlign="left"}
+  x.restore();
+  x.strokeStyle=INK;x.lineWidth=8;hudPath(x,ax,ay,aw,ah,38);x.stroke();
+  x.lineWidth=5;x.beginPath();x.moveTo(ax-18,ay+90);x.lineTo(ax-18,ay+ah-140);x.moveTo(ax+aw+18,ay+90);x.lineTo(ax+aw+18,ay+ah-140);x.stroke(); // side rails
+  x.fillStyle=INK;[0,1,2].forEach(function(k){x.fillRect(W-62,ay+16+k*12,26,6)});
+  // title plate: the rank's header stamp
+  x.lineWidth=8;hudPath(x,110,26,W-220,72,22);x.stroke();
+  x.fillStyle=INK;x.textAlign="center";fit(x,STAMP[s.rank],W-280,44,22);x.fillText(STAMP[s.rank],W/2,80);
+  // character name label under the portrait
+  x.fillStyle=INK;x.beginPath();x.moveTo(ax,ay+ah-74);x.lineTo(ax+470,ay+ah-74);x.lineTo(ax+510,ay+ah);x.lineTo(ax,ay+ah);x.closePath();x.fill();
+  x.fillStyle=col;x.textAlign="left";fit(x,ch.name.toUpperCase(),420,40,22);x.fillText(ch.name.toUpperCase(),ax+22,ay+ah-24);
+  // variant tag and rank type box
+  x.fillStyle=col;rr(x,44,780,370,34,8);x.fill();x.fillStyle=INK;x.font="21px "+CF;x.fillText("VARIANT "+varId(),56,805);
+  x.fillStyle=col;rr(x,44,826,340,50,10);x.fill();x.fillStyle=INK;fit(x,tierLabel(s.rank).toUpperCase()+" · "+s.rank.toUpperCase(),316,30,16);x.fillText(tierLabel(s.rank).toUpperCase()+" · "+s.rank.toUpperCase(),58,862);
+  // name, progress
+  x.fillStyle="#fff";fit(x,(ST.name||"AGENT").toUpperCase().slice(0,16),430,64,30);x.fillText((ST.name||"AGENT").toUpperCase().slice(0,16),44,944);
+  x.fillStyle="#2a2a2a";rr(x,44,968,420,14,7);x.fill();x.fillStyle=col;rr(x,44,968,Math.max(14,420*Math.min(1,s.n/D.length)),14,7);x.fill();
+  x.fillStyle=col;x.font="22px "+CF;x.fillText(s.n+" / "+D.length+" TITLES CLEARED",44,1018);
+  // rarity box
+  x.strokeStyle=col;x.lineWidth=6;hudPath(x,500,800,206,210,24);x.stroke();
+  x.fillStyle=col;x.textAlign="center";x.font="20px "+CF;x.fillText("RARITY",603,842);fit(x,RAR[s.rank],170,64,26);x.fillText(RAR[s.rank],603,930);
+  x.textAlign="left";
+}
+function drawBack(c){
+  var x=c.getContext("2d"),W=750,H=1050,s=stats(),col=RCOL[s.rank],ch=myChar(s),COP="#d08a52";
+  x.clearRect(0,0,W,H);
+  rr(x,0,0,W,H,36);x.fillStyle="#0c0c0c";x.fill();
+  x.strokeStyle=col;x.lineWidth=14;rr(x,7,7,W-14,H-14,32);x.stroke();
+  x.lineWidth=4;hudPath(x,36,36,W-72,H-72,40);x.stroke();
+  x.textAlign="center";x.fillStyle=col;x.font="48px "+CF;x.fillText("DOOMSDAY READINESS",W/2,104);
+  x.font="18px "+CF;x.fillText("SECURE YOUR TIMELINE",W/2,134);
+  x.strokeStyle=COP;x.fillStyle=COP;tree(x,W/2,420,68,-Math.PI/2,6);                    // fixed copper tree
+  x.fillStyle=col;x.font="118px "+CF;x.fillText(fmt(s.pct)+"%",W/2,552);
+  x.fillStyle="#fff";fit(x,s.rank.toUpperCase(),600,34,18);x.fillText(s.rank.toUpperCase(),W/2,592);
+  x.fillStyle=col;x.font="26px "+CF;x.fillText("LEADERBOARD  "+lbPos(),W/2,636);
+  x.textAlign="left";
+  x.fillStyle=col;x.font="20px "+CF;x.fillText("TOP 3 FAVOURITES",70,690);
+  var f=ST.fav.map(function(i){return D[i].t});if(!f.length)f=["Star up to three titles in the Hub"];
+  x.fillStyle="#fff";x.font="22px Inter,sans-serif";f.forEach(function(t,i){var tx=(i+1)+". "+t;while(x.measureText(tx).width>620&&tx.length>8)tx=tx.slice(0,-2);x.fillText(tx+(tx.length<((i+1)+". "+t).length?"…":""),70,722+i*28)});
+  // power-level file, quote, QR
+  x.fillStyle=col;x.font="20px "+CF;x.fillText("POWER-LEVEL FILE: "+ch.name.toUpperCase(),70,838);
+  x.fillStyle="#d8d8d8";x.font="19px Inter,sans-serif";wrap(x,ch.fact,400).slice(0,3).forEach(function(l,i){x.fillText(l,70,866+i*24)});
+  if(ch.quote){x.fillStyle=col;x.font="italic 22px Inter,sans-serif";wrap(x,"“"+ch.quote+"”",400).slice(0,3).forEach(function(l,i){x.fillText(l,70,950+i*26)})}
+  var q=qrFor(siteUrl());
+  if(q){var n=q.getModuleCount(),qs=Math.floor(196/(n+8)),box=qs*(n+8),qx=W-70-box,qy=764;
+    x.fillStyle="#fff";rr(x,qx,qy,box,box,12);x.fill();x.fillStyle="#000";
+    for(var r=0;r<n;r++)for(var cc=0;cc<n;cc++)if(q.isDark(r,cc))x.fillRect(qx+(cc+4)*qs,qy+(r+4)*qs,qs,qs);
+    x.fillStyle=col;x.textAlign="center";x.font="18px "+CF;x.fillText("SCAN TO ENTER",qx+box/2,qy+box+26);x.textAlign="left"}
+  x.fillStyle="#777";x.font="13px Inter,sans-serif";x.textAlign="center";x.fillText("Unofficial fan project. Not affiliated with Marvel or Disney.",W/2,1018);x.textAlign="left";
+}
+function drawCard(){var f=$("cardf"),b=$("cardb");if(f)drawFront(f);if(b)drawBack(b)}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){drawCard()});
+
+// ---------- GIF: a card that turns to show front and back ----------
+function gifPalette(imgs){ // median cut, 256 colours
+  var hist=new Map();
+  imgs.forEach(function(im){var d=im.data;for(var i=0;i<d.length;i+=12){var k=((d[i]>>3)<<10)|((d[i+1]>>3)<<5)|(d[i+2]>>3);hist.set(k,(hist.get(k)||0)+1)}});
+  var cols=[];hist.forEach(function(n,k){cols.push({r:((k>>10)<<3)|4,g:(((k>>5)&31)<<3)|4,b:((k&31)<<3)|4,n:n})});
+  var boxes=[cols];
+  while(boxes.length<256){
+    var bi=-1,best=-1;boxes.forEach(function(b,i){if(b.length>1){var t=0;b.forEach(function(c){t+=c.n});if(t>best){best=t;bi=i}}});
+    if(bi<0)break;
+    var b=boxes[bi],mn=[255,255,255],mx=[0,0,0],chs=["r","g","b"];
+    b.forEach(function(c){chs.forEach(function(h,j){if(c[h]<mn[j])mn[j]=c[h];if(c[h]>mx[j])mx[j]=c[h]})});
+    var rg=[mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]],ax=chs[rg.indexOf(Math.max(rg[0],rg[1],rg[2]))];
+    b.sort(function(p,q){return p[ax]-q[ax]});
+    var tot=0;b.forEach(function(c){tot+=c.n});var acc=0,cut=1;
+    for(var i=0;i<b.length-1;i++){acc+=b[i].n;cut=i+1;if(acc>=tot/2)break}
+    boxes.splice(bi,1,b.slice(0,cut),b.slice(cut));
+  }
+  return boxes.map(function(b){var r=0,g=0,bl=0,t=0;b.forEach(function(c){r+=c.r*c.n;g+=c.g*c.n;bl+=c.b*c.n;t+=c.n});return[Math.round(r/t),Math.round(g/t),Math.round(bl/t)]});
+}
+function lzw(ix){
+  var out=[],cur=0,bits=0,size=9,clear=256,eoi=257,next=258,dict=new Map();
+  function emit(c){cur|=c<<bits;bits+=size;while(bits>=8){out.push(cur&255);cur>>>=8;bits-=8}}
+  emit(clear);var code=ix[0];
+  for(var i=1;i<ix.length;i++){
+    var k=ix[i],key=code*256+k,hit=dict.get(key);
+    if(hit!==undefined){code=hit}
+    else{emit(code);
+      if(next===4096){emit(clear);dict.clear();next=258;size=9}
+      else{if(next>=(1<<size))size++;dict.set(key,next++)}
+      code=k}
+  }
+  emit(code);emit(eoi);if(bits>0)out.push(cur&255);return out;
+}
+function gifEncode(frames,w,h,delays){
+  var pal=gifPalette(frames.filter(function(f,i){return i%3===0||i===frames.length-1}));while(pal.length<256)pal.push([0,0,0]);
+  var cache=new Int16Array(32768).fill(-1);
+  function idx(r,g,b){var k=((r>>3)<<10)|((g>>3)<<5)|(b>>3),v=cache[k];if(v>=0)return v;
+    var rr2=((r>>3)<<3)+4,gg=((g>>3)<<3)+4,bb=((b>>3)<<3)+4,best=0,bd=1e9;
+    for(var i=0;i<256;i++){var p=pal[i],d=(p[0]-rr2)*(p[0]-rr2)+(p[1]-gg)*(p[1]-gg)+(p[2]-bb)*(p[2]-bb);if(d<bd){bd=d;best=i}}
+    cache[k]=best;return best}
+  var o=[];function w16(v){o.push(v&255,(v>>8)&255)}
+  "GIF89a".split("").forEach(function(c){o.push(c.charCodeAt(0))});
+  w16(w);w16(h);o.push(0xF7,0,0);pal.forEach(function(p){o.push(p[0],p[1],p[2])});
+  o.push(0x21,0xFF,0x0B);"NETSCAPE2.0".split("").forEach(function(c){o.push(c.charCodeAt(0))});o.push(3,1,0,0,0); // loop forever
+  frames.forEach(function(f,fi){
+    o.push(0x21,0xF9,4,0x04);w16(delays[fi]);o.push(0,0);
+    o.push(0x2C);w16(0);w16(0);w16(w);w16(h);o.push(0);
+    var d=f.data,ix=new Uint8Array(w*h);for(var i=0,p=0;i<d.length;i+=4,p++)ix[p]=idx(d[i],d[i+1],d[i+2]);
+    o.push(8);var data=lzw(ix);
+    for(var q=0;q<data.length;q+=255){var n=Math.min(255,data.length-q);o.push(n);for(var j=0;j<n;j++)o.push(data[q+j])}
+    o.push(0);
+  });
+  o.push(0x3B);return new Uint8Array(o);
+}
+function makeGifBlob(){
+  // A card that keeps turning: a full 360 degree spin in 3D perspective, front, edge, back, edge, front, with no pauses.
+  var W=480,H=620,CW=300,CH=420,N=40,STRIPS=160,DIST=1100,fr=$("cardf"),bk=$("cardb");
+  var col=RCOL[stats().rank],c=document.createElement("canvas");c.width=W;c.height=H;
+  var x=c.getContext("2d",{willReadFrequently:true}),frames=[],delays=[];
+  function rgba(hex,a){var n=parseInt(hex.slice(1),16);return"rgba("+(n>>16)+","+((n>>8)&255)+","+(n&255)+","+a+")"}
+  function background(f){
+    var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#04070b");g.addColorStop(1,"#0a1518");x.fillStyle=g;x.fillRect(0,0,W,H);
+    var b=x.createLinearGradient(W/2,0,W/2,H*.8);b.addColorStop(0,rgba(col,.28));b.addColorStop(1,rgba(col,0));  // light beam from above
+    x.fillStyle=b;x.beginPath();x.moveTo(W/2-40,0);x.lineTo(W/2+40,0);x.lineTo(W/2+190,H*.8);x.lineTo(W/2-190,H*.8);x.closePath();x.fill();
+    var r=x.createRadialGradient(W/2,H*.52,10,W/2,H*.52,260);r.addColorStop(0,rgba(col,.22));r.addColorStop(1,rgba(col,0));x.fillStyle=r;x.fillRect(0,0,W,H); // glow behind the card
+    for(var k=0;k<26;k++){var px=(k*97+13)%W,py=H-(((f/N)*H*(.5+(k%5)*.12))+k*41)%H;x.fillStyle=rgba(col,.12+.22*((k*7)%5)/5);x.beginPath();x.arc(px,py,1+(k%3),0,7);x.fill()} // drifting sparks
+  }
+  for(var f=0;f<N;f++){
+    var th=2*Math.PI*f/N,ct=Math.cos(th),st=Math.sin(th),face=ct>=0?fr:bk,sw=face.width/STRIPS;
+    background(f);
+    for(var i=0;i<STRIPS;i++){
+      var u=(i+.5)/STRIPS-.5,z=u*CW*st,s=DIST/(DIST-z);                                   // each strip of the card sits at its own depth
+      var u2=(i+1.5)/STRIPS-.5,s2=DIST/(DIST-u2*CW*st),xa=W/2+u*CW*ct*s,xb=W/2+u2*CW*ct*s2;
+      var h=CH*s,left=Math.min(xa,xb),wd=Math.abs(xb-xa)+1.2,srcCol=(ct>=0?i:STRIPS-1-i)*sw; // the back face is read in the opposite direction
+      x.drawImage(face,srcCol,0,sw,face.height,left,H/2-h/2,wd,h);
+      var shade=.6*Math.abs(st)*(.5-(st>=0?1:-1)*u);                                       // the side turning away is darker
+      if(shade>.01){x.fillStyle="rgba(0,0,0,"+shade+")";x.fillRect(left,H/2-h/2,wd,h)}
+    }
+    frames.push(x.getImageData(0,0,W,H));delays.push(5);
+  }
+  return new Blob([gifEncode(frames,W,H,delays)],{type:"image/gif"});
+}
+$("dlf").onclick=function(){saveCanvas("cardf","doomsday-card-front-"+(ST.name||"agent")+".png")};
+$("dlb").onclick=function(){saveCanvas("cardb","doomsday-card-back-"+(ST.name||"agent")+".png")};
+$("dlg").onclick=function(){
+  var m=$("gifmsg");m.textContent="Making your GIF...";
+  setTimeout(function(){try{saveBlob(makeGifBlob(),"doomsday-card-"+(ST.name||"agent")+".gif");m.textContent=""}catch(e){m.textContent="Could not make the GIF on this device."}},40);
+};
+
+// ---------- MARVEL EVENT MODE ----------
+// Each event lists the characters who were actually part of it, so your card character only gets events they lived through.
+// Every choice moves a few hidden numbers (the event's "keys"), and those decide the ending, like a branching story.
+function C(t,fx,n){return{t:t,fx:fx,n:n}}
+function SC(t,c,better,alt){return{t:t,c:c,better:better,alt:alt}}
+function topKey(f,ks){var b=ks[0];ks.forEach(function(k){if(f[k]>f[b])b=k});return b}
+var EVENTS={
+ civil:{title:"Civil War (2006)",who:["Captain America","Iron Man","Spider-Man"],keys:["reg","tony","steve","pub","cost"],
+  intro:"Civil War split Marvel’s heroes over one question: should superhumans be forced to register with the government? You will make five decisions, and each one changes how the other heroes, the public and the ending treat you.",
+  scenes:[
+   SC("Stamford, Connecticut. A fight between the young New Warriors and the villain Nitro ended in an explosion that killed hundreds, including schoolchildren. Congress is rushing the Superhuman Registration Act: every hero must register and reveal their identity. {ask} wants your signature.",
+    [C("Sign it. Civilians need protection and heroes need legitimacy.",{reg:2,tony:1,steve:-1},"The government gains a trained hero, and the heroes who refuse start to see you as a defector."),
+     C("Refuse. A secret identity is the only shield for the people you love.",{reg:-2,tony:-1,steve:1},"The moment the Act passes you are a fugitive."),
+     C("Stall. Ask for amendments and more time.",{pub:-1},"You buy a few days, but neither side is sure you are on theirs.")],
+    "In the comics nobody found a middle path until the damage was done. Pushing for amendments early and publicly might have helped."),
+   SC("Days later, Peter Parker unmasks live at a press conference beside {tony}. His family and the whole world find out. Reporters ask what you think.",
+    [C("Back him. It took courage.",{reg:1,pub:1,tony:1},"The public sees heroes standing together under the law."),
+     C("Condemn it. No one should be forced to put their family at risk.",{reg:-1,pub:-1,steve:1},"Your side cheers, and the headlines call you reckless."),
+     C("Say nothing and check on Peter privately.",{steve:1,tony:-1},"You protect the person and keep out of the fight, for now.")],
+    "Peter’s unmasking later cost him dearly. Checking in with him first, before taking a public position, was the kindest option.",
+    {"Spider-Man":{t:"Tony Stark asks you to take off your mask live at a press conference to show the public that heroes can be trusted. Your family has no idea who you are.",
+      c:[C("Do it. If heroes are going to be trusted, someone has to go first.",{reg:2,pub:1,tony:1},"The world learns who you are. Your family, and your enemies, learn it with them."),
+         C("Refuse. Your identity protects everyone close to you.",{reg:-1,steve:1,tony:-1},"Tony’s side is disappointed, and Cap’s side has a new ally."),
+         C("Ask for a day to warn the people you love first.",{pub:-1,steve:1},"You buy time, and it costs you some goodwill.")]}}),
+   SC("You learn the pro-registration side has built a prison in the Negative Zone, called Prison 42, to hold heroes who refuse to register, without trial.",
+    [C("Investigate and leak what you find.",{reg:-1,pub:1,tony:-1},"The public learns the truth, and Tony’s side stops trusting you."),
+     C("Defend it. Dangerous people cannot roam free.",{reg:1,pub:-1,tony:1},"You keep your place with the government, and your conscience starts to weigh on you."),
+     C("Confront Tony and demand the prisoners’ rights.",{tony:-1,steve:1,pub:1},"He listens and does not change course, and your resistance is noted.")],
+    "Holding people without trial was the line many heroes could not cross. Raising it before taking a side might have won more allies.",
+    {"Iron Man":{t:"As the face of registration, you now have to decide how to run Prison 42 in the Negative Zone, where heroes who refuse to register are held without trial.",
+      c:[C("Keep it as it is. Order matters more than comfort.",{reg:2,pub:-1,steve:-1},"The prison stays quiet, and the headlines turn on you."),
+         C("Reform it: add oversight and the right to a hearing.",{reg:1,pub:1,tony:1},"Slower, but you can defend it in public."),
+         C("Close it.",{reg:-1,pub:1,steve:1},"You undo your own plan, and half your side thinks you have lost your nerve.")]}}),
+   SC("During a clash between the two sides, a cyborg clone of Thor, built by the pro-registration team, kills Bill Foster, the hero Goliath. The fighting stops cold.",
+    [C("Step between both sides and try to stop the fight.",{cost:-1,steve:1,tony:1},"For a moment both sides listen to you."),
+     C("Press the attack. This is war now.",{cost:2,pub:-1},"The battle gets bloodier, and more people get hurt."),
+     C("Retreat and look after the wounded.",{cost:-1,pub:1},"You save lives and give up the fight.")],
+    "Both sides were one step from realising the war had gone too far. Calling a pause here was the best chance to end it."),
+   SC("The final battle tears through the streets of New York. Rescue workers and civilians are caught between the two sides. Captain America looks around at the cost, and lowers his shield.",
+    [C("Stand down with him.",{steve:2,cost:-2},"The fighting stops. Surrendering is the hardest thing any of you has done."),
+     C("Keep fighting for your side.",{cost:2},"The damage grows, and the city pays."),
+     C("Help the civilians first, then decide.",{cost:-2,pub:1},"You save people while the battle winds down around you.")],
+    "Putting civilians first at every step was what Captain America chose in the end. Doing it from the start would have cost far less.",
+    {"Captain America":{t:"The final battle tears through the streets of New York. Rescue workers and civilians are caught between the two sides, and you look around at the cost.",
+      c:[C("Lower your shield and surrender.",{steve:2,cost:-2},"The fighting stops. It is the hardest thing you have done, and you know what it may cost you."),
+         C("Fight on. The cause is worth it.",{cost:2},"The damage grows, and the city pays."),
+         C("Help the civilians first, then decide.",{cost:-2,pub:1},"You save people while the battle winds down around you.")]}})],
+  end:function(f){var lean=f.reg+f.steve-f.tony,e=lean>=2?"THE REGISTERED. The Act stands, and Tony Stark goes on to lead S.H.I.E.L.D. You helped build the new system, along with the Negative Zone prison and the distrust that came with it.":lean<=-2?"THE RESISTANCE. You stood with the underground. When Captain America surrendered, you carried the cause forward, but it cost you your allies. In the comics he is shot on the courthouse steps soon after.":"CAUGHT IN THE MIDDLE. You never fully joined either camp. Both sides respect you, and neither fully trusts you. When the war ends you are one of the few heroes who can still talk to both.";return e+(f.cost>=3?" Many civilians were hurt along the way, and that weighs on how the city remembers you.":"")}},
+ bornagain:{title:"Born Again (1986)",who:["Daredevil"],keys:["fight","trust","law","cost"],
+  intro:"In Born Again, the Kingpin learns Daredevil’s secret identity and takes everything from Matt Murdock. Five decisions will decide how much of his life he can rebuild.",
+  scenes:[
+   SC("Karen Page, desperate and addicted, sells your secret identity for a fix, and the information reaches the Kingpin. You find out before he moves. What do you do?",
+    [C("Go to ground and warn your closest friends.",{trust:1,cost:-1},"You protect the people around you, but you give up your home ground."),
+     C("Go after the Kingpin’s people before they come for you.",{fight:2,cost:1},"You strike first, and the Kingpin learns what you are afraid of."),
+     C("Fight it as a lawyer: gather evidence and go to the authorities.",{law:2},"You play by the rules, which is slow, and he is better at rules than you.")],
+    "The Kingpin works through other people and paperwork. Acting early helps, but only with allies beside you."),
+   SC("The Kingpin takes your life apart piece by piece: your money is drained, your home is destroyed, and planted evidence costs you your law licence. Where do you turn?",
+    [C("Lean on friends like Foggy Nelson.",{trust:2},"Foggy stands by you even as he is pulled into danger."),
+     C("Hit back harder as Daredevil.",{fight:2,cost:1},"You bruise his operation, and he turns the pressure up."),
+     C("Keep your head down and try to rebuild quietly.",{law:1,cost:-1},"It buys time, but you are running low on both money and people.")],
+    "Matt tries to handle too much alone at first, and that is what hurts most."),
+   SC("Broke and beaten, you reach rock bottom. A nun, Sister Maggie, takes you in, and she turns out to be the mother you were told you had lost. What do you do?",
+    [C("Accept her help and rest.",{trust:2,cost:-1},"For the first time in a long while you let someone look after you."),
+     C("Walk away. You are not ready to face it.",{fight:1,trust:-1},"You keep running, and the pain keeps up."),
+     C("Ask her why she left.",{trust:1,law:1},"The answers are hard, but they help you understand yourself.")],
+    "Letting someone help at rock bottom is what lets Matt start rebuilding in the comics."),
+   SC("The Kingpin sends Nuke, a deranged soldier made by the same programme that created Captain America, into Hell’s Kitchen. Civilians are in danger.",
+    [C("Confront Nuke head-on.",{fight:2,cost:1},"You hit hard, but Nuke is built for destruction."),
+     C("Draw him away from the crowds.",{cost:-2,trust:1},"You put yourself between him and the neighbourhood, and it works, at a price."),
+     C("Call in Captain America.",{trust:2,cost:-1},"Steve Rogers answers, and two very different heroes fight side by side.")],
+    "Calling for help was not weakness; it is what turned the fight."),
+   SC("The Kingpin’s hold is slipping and his allies are fading. You have a chance to end this.",
+    [C("Expose him with evidence.",{law:2},"The truth is slower, but it strips away his protection."),
+     C("Face him one more time.",{fight:2,cost:1},"You settle it with your fists. It feels good and solves little."),
+     C("Walk away from the war and rebuild.",{trust:1,cost:-1},"You choose your own recovery over revenge.")],
+    "The Kingpin was beaten most by the people who stood with Matt, not by any single punch.")],
+  end:function(f){var k=topKey(f,["trust","law","fight"]);return(k==="law"?"THE LAWYER. You rebuilt through the system, and the Kingpin loses the protection that kept him safe.":k==="fight"?"THE FIGHTER. You won on the street, and it left scars on you and on the neighbourhood.":"THE REBUILT MAN. You got back up with help from the people who never left, and that is where your strength comes from.")+(f.cost>=3?" The fight cost others dearly along the way.":"")}},
+ dofp:{title:"Days of Future Past (1981)",who:["Wolverine","Cyclops"],keys:["act","trust","pub","cost"],
+  intro:"In Days of Future Past, a future ruled by Sentinels sends a warning back to 1980. You are one of the X-Men who has to act on it.",
+  scenes:[
+   SC("Kitty Pryde’s mind arrives from a future where Sentinels hunt mutants. She tells you the turning point: Mystique’s Brotherhood of Evil Mutants will assassinate Senator Robert Kelly. How do you respond?",
+    [C("Believe her and act at once.",{act:2,trust:1},"Time matters more than certainty."),
+     C("Check her story first.",{trust:1,cost:-1},"You lose hours, and the Brotherhood does not wait."),
+     C("Treat it as a trick.",{cost:1,trust:-1},"Your suspicion costs you.")],
+    "The X-Men take the warning seriously in the comics, and that is what gives them a chance."),
+   SC("You track the Brotherhood to Washington, D.C. The Senator will appear in public. How do you protect him?",
+    [C("Guard the Senator directly.",{act:1,pub:-1},"You keep the target safe, in plain view of the cameras."),
+     C("Go after the Brotherhood before they strike.",{act:2,cost:1},"You take the initiative, and the risk is yours."),
+     C("Warn the authorities.",{pub:1,trust:-1},"Mutants are already feared, so the warning is met with suspicion.")],
+    "Any plan that kept the fight away from the public eye helped the X-Men most."),
+   SC("A fight breaks out. Using your powers in public is exactly the fear a successful assassination would feed.",
+    [C("Hold back and use stealth.",{pub:1,act:-1},"You keep mutants out of the headlines, at some risk."),
+     C("Fight openly to stop them.",{act:2,pub:-1,cost:1},"You stop them, and the crowd sees everything."),
+     C("Draw the fight away from the crowds.",{pub:1,cost:-1},"It takes skill and luck, and it works.")],
+    "Fighting away from the crowds protected both the Senator and mutants’ reputation."),
+   SC("The danger is over for now. Kitty’s mind must return to her own time, and the future she saw may still happen.",
+    [C("Speak publicly for mutants.",{pub:2},"Some people listen, and some do not."),
+     C("Quietly rebuild the team.",{trust:2},"You get ready for whatever comes."),
+     C("Prepare to fight the Sentinels if the future comes anyway.",{act:2,cost:1},"You choose readiness over hope.")],
+    "The comics leave the future open: stopping the assassination changes the story, but does not promise a safe tomorrow.")],
+  end:function(f){var k=topKey(f,["pub","trust","act"]);return(k==="pub"?"THE VOICE. You made the case for mutants in public, and the world heard it, for good and ill.":k==="trust"?"THE TEAM. You built a team that could face whatever came, and that matters more than any plan.":"THE SENTINEL-READY. You prepared for the worst, and the worst may still come, but you will not meet it unprepared.")+(f.cost>=3?" The fights along the way left their mark.":"")}},
+ ff:{title:"Hickman’s Fantastic Four (2009 to 2012)",who:["Johnny Storm","The Thing"],keys:["bold","care","reed","cost"],
+  intro:"In Jonathan Hickman’s Fantastic Four, Reed Richards tries to solve the world’s biggest problems while the family faces its hardest losses. You are Reed’s family, and you have a say.",
+  scenes:[
+   SC("Reed announces the Future Foundation: a team of the world’s brightest young minds, and a plan to “solve everything” instead of just fighting villains. He asks you to be part of it.",
+    [C("Join in fully.",{reed:2,care:1},"You throw yourself into something bigger than the team."),
+     C("Stay the team’s fighter and keep doing it the old way.",{bold:2},"Someone has to be there when things go wrong."),
+     C("Question whether Reed is trying to do too much.",{care:1,reed:-1},"Reed hears you, and he does not change his mind.")],
+    "The Foundation became the heart of the team’s story, and so did Reed’s habit of carrying too much at once."),
+   SC("Reed discovers that versions of himself from across the multiverse have formed a Council of Reeds, and they invite him to join.",
+    [C("Urge Reed to say no and stay with the family.",{care:2,reed:-1},"Reed listens, and you feel the weight of that choice."),
+     C("Support whatever Reed decides.",{reed:2},"You trust him, even when you cannot follow him."),
+     C("Investigate the Council yourself.",{bold:1,cost:1},"You learn more than he wants you to, and it unsettles you.")],
+    "Reed’s biggest risk was always trying to fix everything alone."),
+   SC("Annihilus’s forces pour out of a portal in the Negative Zone. Someone has to hold the line and give the others time to escape.",
+    [C("Stay and hold the portal.",{bold:2,cost:2,care:1},"You take the hit meant for everyone else."),
+     C("Get everyone out first.",{care:2,cost:-1},"You save the people, and the portal stays open."),
+     C("Call for backup from the Foundation.",{reed:1},"Help comes, but not as fast as you need.")],
+    "In the comics, Johnny Storm stays behind to hold the line and does not survive that fight, though he returns later."),
+   SC("The family is grieving. Reed offers two paths: keep building the Foundation, or step back.",
+    [C("Keep building the Foundation in honour of what was lost.",{reed:2},"You turn the grief into work."),
+     C("Take time to heal as a family.",{care:2},"It is slow, and it is what you need."),
+     C("Go back to adventuring.",{bold:2},"You find comfort in doing what you have always done.")],
+    "The family’s greatest strength was always each other, not the mission.")],
+  end:function(f){var k=topKey(f,["reed","care","bold"]);return(k==="reed"?"THE FUTURE-MINDED. You kept building toward a world that solves its problems, and you carried the family’s loss into it.":k==="care"?"FAMILY FIRST. You protected what matters most and let the grand plans wait.":"THE HERO FIRST. You stayed what you have always been: the one who shows up when things go wrong.")+(f.cost>=3?" Some sacrifices stay with you for good.":"")}},
+ sw:{title:"Secret Wars (2015)",who:["Doctor Doom","Doctor Strange","Franklin Richards"],keys:["order","truth","loyal","cost"],
+  intro:"In Secret Wars, the multiverse is destroyed by incursions, where universes collide. What survives is stitched into one patchwork world, Battleworld, ruled by Doctor Doom as God Emperor.",
+  scenes:[
+   SC("Battleworld holds together because of Doom’s power. Something about it does not add up, and everyone can feel it.",
+    [C("Hold the line and keep order.",{order:2,truth:-1},"The peace holds, and the doubts stay buried."),
+     C("Follow the doubt quietly.",{truth:2},"You start to see where the cracks are."),
+     C("Say it out loud.",{truth:1,cost:1,loyal:-1},"The people closest to you take notice.")],
+    "The doubt was the most honest thing in Battleworld.",
+    {"Doctor Doom":{t:"You are God Emperor Doom. The Beyonders’ power is yours, and Battleworld obeys. Yet your Sheriff, Doctor Strange, hints that something is off. How do you respond?",c:[C("Tighten control.",{order:2,truth:-1},"Your world holds together tighter, and the doubts have nowhere to go."),C("Share part of the truth with Strange.",{truth:1,loyal:1},"For the first time, Doom is not alone with his secret."),C("Ignore the doubt.",{cost:1,order:1},"You trust your power, and the cracks keep growing.")]},
+     "Doctor Strange":{t:"You are Doom’s Sheriff. You keep the peace across Battleworld, but you suspect the world is not what it seems.",c:[C("Keep enforcing the peace for now.",{order:2},"You do your duty and watch."),C("Quietly investigate.",{truth:2},"You find places Doom does not want you to look."),C("Confront Doom.",{truth:1,cost:1},"You get answers, and a dangerous attention.")]},
+     "Franklin Richards":{t:"You are Franklin Richards, raised in Doom’s court as his son, and your powers help hold Battleworld together. You do not fully understand the world you live in.",c:[C("Trust Doom, who has always cared for you.",{loyal:2},"You choose the family you know."),C("Ask Doom where the world really came from.",{truth:2},"He does not like the question."),C("Hide how strong your powers really are.",{order:1,cost:-1},"You keep a card in your pocket.")]}}),
+   SC("A rebellion of survivors from other worlds challenges Doom’s rule.",
+    [C("Crush it.",{order:2,cost:2},"The rebellion falls, and the cost is high."),
+     C("Negotiate.",{loyal:1,order:1},"You find a fragile peace."),
+     C("Join it.",{truth:1,loyal:-1},"You cross the line, and everything changes.")],
+    "Every strategy that relied on force alone made the next crisis worse."),
+   SC("Reed Richards, who survived the end of the multiverse, arrives with a plan to restore reality, and he is ready to face Doom.",
+    [C("Fight Reed.",{order:2,cost:1},"You defend the world you know."),
+     C("Hear him out.",{truth:2},"You learn what is really at stake."),
+     C("Help him.",{truth:1,loyal:-1},"You choose truth over loyalty.")],
+    "Hearing Reed out was the move that led to the way out in the comics."),
+   SC("The power that holds Battleworld together is at stake. In the comics Doom is ultimately defeated, and Reed and Franklin help rebuild the multiverse.",
+    [C("Let go of the power.",{truth:2,cost:-1},"The world ends, and a new one begins."),
+     C("Hold on to it.",{order:2,cost:2},"You pay for it with everything you have left."),
+     C("Pass it to someone you trust.",{loyal:1,truth:1},"You trust the next hands more than your own.")],
+    "Letting go was the only path that led to a new world.")],
+  end:function(f){var k=topKey(f,["truth","order","loyal"]);return(k==="truth"?"THE RESTORER. You chose truth, and a new multiverse began.":k==="order"?"THE KEEPER. You held on to order, and it was the order that broke.":"THE LOYAL. You stayed with the people you trusted, and they carried you to the end.")+(f.cost>=3?" Holding on cost more than anyone expected.":"")}},
+ ig:{title:"Infinity Gauntlet (1991)",who:["Thanos","Thor","Doctor Strange","Silver Surfer","Captain America"],keys:["power","allies","wisdom","cost"],
+  intro:"In Infinity Gauntlet, Thanos collects all six Infinity Gems and wipes out half of all life to win the love of Death. The universe’s heroes and cosmic beings have to answer.",
+  scenes:[
+   SC("Half the universe is gone and Thanos is nearly a god. What do you do?",
+    [C("Rally heroes and cosmic beings.",{allies:2},"Allies gather, and the odds improve."),
+     C("Strike at Thanos immediately.",{power:1,cost:2},"You hit hard and fast, and it costs you."),
+     C("Find Adam Warlock, who knows the Gems.",{wisdom:2},"His knowledge may be your best weapon.")],
+    "Thanos’s power was hard to fight directly; patience and allies mattered most.",
+    {"Thanos":{t:"You hold the Gauntlet. Half the universe is gone. Death still does not love you. What now?",c:[C("Demand Death’s love through more power.",{power:2,cost:2},"You push harder and get further away from what you want."),C("Test your power on the cosmic beings who oppose you.",{power:2,wisdom:-1},"You beat them, and you learn nothing."),C("Rest and think about what comes next.",{wisdom:1,cost:-1},"For a moment, you are not sure what you want.")]}}),
+   SC("Thanos defeats the cosmic powers that confront him. The heroes arrive next.",
+    [C("Attack together.",{allies:2,cost:1},"You hit him with everything, and he barely notices."),
+     C("Look for his weakness.",{wisdom:2},"You study him as he fights."),
+     C("Retreat to protect Earth.",{cost:-1,allies:1},"You save who you can and give up ground.")],
+    "Brute force never worked; finding the weakness did."),
+   SC("Thanos’s ego is his weakness. He is so sure of himself that he drops his guard.",
+    [C("Go for the Gauntlet.",{power:2,cost:1},"You get close, and the danger is enormous."),
+     C("Distract him with a challenge.",{wisdom:1,allies:1},"You buy the others time."),
+     C("Appeal to what he really wants.",{wisdom:2},"He listens, a little.")],
+    "In the comics, Thanos’s overconfidence is what finally costs him."),
+   SC("The Gauntlet’s power can undo what Thanos did. Who should hold it?",
+    [C("Destroy it.",{wisdom:1,cost:-1},"No one should hold that much power."),
+     C("Give it to someone you trust.",{allies:2},"You choose trust over caution."),
+     C("Keep it yourself.",{power:2,cost:2},"You pick up the same burden that broke Thanos.")],
+    "In the comics, the Gauntlet is lost, the universe is restored, and Thanos ends up farming on a quiet world.")],
+  end:function(f){var k=topKey(f,["wisdom","allies","power"]);return(k==="wisdom"?"THE WISE. You looked for the answer instead of the fight, and it worked.":k==="allies"?"THE UNITED. You stood together, and together you won.":"THE POWER. You reached for power, and it came at a price.")+(f.cost>=3?" Many were lost along the way.":"")}},
+ ws:{title:"The Winter Soldier (2005)",who:["Winter Soldier"],keys:["free","trust","duty","cost"],
+  intro:"In the Winter Soldier storyline, Captain America discovers that a deadly assassin is his old partner Bucky Barnes. You play the man behind the metal arm.",
+  scenes:[
+   SC("You are the Winter Soldier, a Soviet-era assassin with a metal arm, kept in cryo-sleep and woken only for missions. Your handlers give you a target in America. What do you do?",
+    [C("Carry out the mission.",{duty:2},"You do what you were built to do."),
+     C("Hesitate.",{free:1,cost:1},"Something in you pulls back, and your handlers notice."),
+     C("Ask questions.",{free:2,trust:-1},"You are not supposed to ask, and they answer with pain.")],
+    "Each time he questioned, something of Bucky returned."),
+   SC("Your mission crosses paths with Captain America, and something about him stirs a memory.",
+    [C("Avoid him.",{duty:1,cost:-1},"You complete the mission, and the memory keeps nagging."),
+     C("Fight him.",{duty:1,cost:1},"You hit hard, and he does not hit back at full strength."),
+     C("Speak to him.",{free:2,trust:1},"He knows more than you do.")],
+    "The meeting was the turning point for both of them."),
+   SC("Your handlers use control phrases and a powerful device to keep you obedient.",
+    [C("Resist.",{free:2,cost:1},"It hurts, and it is the first thing that has felt like your own choice."),
+     C("Obey.",{duty:2},"The fog closes in again."),
+     C("Pretend to obey and wait.",{free:1,duty:1},"You hide your doubt, and it grows.")],
+    "Resisting was never easy; it needed someone from outside to make it possible."),
+   SC("Steve Rogers reaches you and calls you Bucky.",
+    [C("Listen.",{trust:2,free:1},"The name hits you like a memory of your own."),
+     C("Attack.",{duty:2,cost:1},"You hit him, and he still does not hit back."),
+     C("Run.",{free:1,cost:-1},"You escape, and the question runs with you.")],
+    "In the comics, Bucky’s memory returns, and he later takes up the shield himself.")],
+  end:function(f){var k=topKey(f,["free","trust","duty"]);return(k==="free"?"THE FREE MAN. You broke away, and your story is yours again.":k==="trust"?"THE FRIEND. Steve’s voice reached you, and you came back to the man you were.":"THE WEAPON. You stayed what they made you, and the question of who you are stays open.")+(f.cost>=3?" Every choice left a mark.":"")}}
+};
+function eventsFor(name){return Object.keys(EVENTS).filter(function(k){return EVENTS[k].who.indexOf(name)>-1})}
+function allEventHeroes(){var o=[];Object.keys(EVENTS).forEach(function(k){EVENTS[k].who.forEach(function(w){if(o.indexOf(w)<0)o.push(w)})});return o}
+function gameCtx(){var mc=myChar(stats());return{me:mc.name,ask:mc.name==="Iron Man"?"Maria Hill":"Tony Stark",tony:mc.name==="Iron Man"?"you":"Tony Stark"}}
+function renderGame(){
+  var el=$("gm");if(!el)return;var cx=gameCtx(),G=ST.game,evs=eventsFor(cx.me);
+  function T(t){return t.replace("{ask}",cx.ask).replace("{tony}",cx.tony)}
+  if(!G||!EVENTS[G.ev]){
+    if(!evs.length){el.innerHTML='<p class="note">Your card character: <b>'+esc(cx.me)+'</b></p><p>No event has been written for '+esc(cx.me)+' yet. Events only use stories a character was really part of, so I will not give you someone else’s.</p><p class="note">Events exist so far for: '+allEventHeroes().map(esc).join(", ")+'. Your character can change as you climb the ranks.</p>';return}
+    el.innerHTML='<p class="note">Your card character: <b>'+esc(cx.me)+'</b></p><p>'+(evs.length>1?'Pick an event '+esc(cx.me)+' was part of:':'An event '+esc(cx.me)+' was part of:')+'</p>'+evs.map(function(k){return'<button class="btn" data-g="play:'+k+'" style="font-size:18px;padding:8px 18px;margin:4px 6px 4px 0">'+esc(EVENTS[k].title)+'</button>'}).join("")+'<p class="note">Your choices change what happens next. It follows the broad plot of the comics, not every detail.</p>';return}
+  var E=EVENTS[G.ev];
+  function scene(i){var sc=E.scenes[i],a=sc.alt&&sc.alt[cx.me];return a?{t:a.t||sc.t,c:a.c||sc.c,better:sc.better}:sc}
+  if(G.done){
+    el.innerHTML='<h3 style="font-size:28px">'+esc(E.title)+': the aftermath</h3><p>'+esc(E.end(G.f))+'</p><h3 style="font-size:22px;margin-top:14px">What you chose, and what could have gone better</h3>'+
+      G.log.map(function(l,i){return'<div style="border-top:1px solid var(--steel2);padding:8px 0"><b>'+(i+1)+'. '+esc(l.c)+'</b><div class="note">'+esc(l.n)+'</div><div class="note"><i>Could have gone better: '+esc(E.scenes[i].better)+'</i></div></div>'}).join("")+
+      '<button class="chip" data-g="restart" style="margin-top:10px">Play another event</button>';return}
+  var sc=scene(G.i);
+  if(G.note){el.innerHTML='<p class="note">'+esc(E.title)+' · decision '+(G.i+1)+' of '+E.scenes.length+'</p><p><b>'+esc(G.last)+'</b></p><p>'+esc(G.note)+'</p><button class="btn" data-g="next" style="font-size:18px;padding:8px 18px">Continue</button>';return}
+  el.innerHTML=(G.i===0?'<p>'+esc(E.intro)+'</p>':'')+'<p class="note">'+esc(E.title)+' · decision '+(G.i+1)+' of '+E.scenes.length+' · you are '+esc(cx.me)+'</p><p>'+esc(T(sc.t))+'</p>'+sc.c.map(function(c,k){return'<button class="chip" style="display:block;width:100%;margin:6px 0;text-align:left;padding:12px" data-g="c'+k+'">'+esc(c.t)+'</button>'}).join("");
+}
+$("gm").onclick=function(e){
+  var g=e.target.dataset.g;if(!g)return;
+  var cx=gameCtx();
+  if(g==="restart"){ST.game=null;save();renderGame();return}
+  if(g.indexOf("play:")===0){var id=g.slice(5),E0=EVENTS[id];if(!E0)return;var f={};E0.keys.forEach(function(k){f[k]=0});ST.game={ev:id,i:0,f:f,log:[]};save();renderGame();return}
+  var G=ST.game;if(!G||!EVENTS[G.ev])return;var E=EVENTS[G.ev];buzz(30);sfx("click");
+  if(g==="next"){var ob=earnedIds(),s0=stats();G.note=null;G.i++;if(G.i>=E.scenes.length){G.done=true;ST.evDone=ST.evDone||[];if(ST.evDone.indexOf(G.ev)<0)ST.evDone.push(G.ev)}save();renderGame();renderBadges();announce(s0,s0,ob);return}
+  if(/^c\d$/.test(g)&&!G.note){
+    var sc=E.scenes[G.i],a=sc.alt&&sc.alt[cx.me],cs=a&&a.c?a.c:sc.c,c=cs[+g[1]];if(!c)return;
+    Object.keys(c.fx).forEach(function(k){G.f[k]=(G.f[k]||0)+c.fx[k]});
+    G.log.push({c:c.t,n:c.n});G.last=c.t;G.note=c.n;save();renderGame();
+  }
+};
+
+// ---------- LEADERBOARD ----------
+var dbRef=null,myId=null,pushT=null,lastRows=[],myCode="",votes=[],AUTH=null,reauth=0;
+// all server calls go through api(); the bearer token identifies this browser's anonymous account
+function api(method,url,body){
+  return fetch(url,{method:method,headers:Object.assign({"Content-Type":"application/json"},AUTH?{Authorization:"Bearer "+AUTH.token}:{}),body:body?JSON.stringify(body):undefined})
+    .then(function(r){return r.json().then(function(j){if(r.status===401){try{localStorage.removeItem("doom-auth")}catch(e){}throw new Error("unauthorized")}if(!r.ok)throw new Error(j.error||r.status);return j})});
+}
+function seenBits(){var by=new Uint8Array(Math.ceil(D.length/8)),b="";Object.keys(ST.seen).forEach(function(k){by[k>>3]|=1<<(k&7)});by.forEach(function(v){b+=String.fromCharCode(v)});return btoa(b)} // one bit per title; the server works out the score itself
+function setDoc(n,d){
+  if(n==="theories")return api("PUT","/api/theory",{text:d.text});
+  if(n==="tvotes")return api("PUT","/api/theory-votes",{votes:d});
+  return Promise.reject(new Error("unknown"));
+}
+function pullState(){
+  api("GET","/api/state").then(function(st){lastRows=st.board;theories=st.theories;tvotes=st.tvotes;renderBoard();renderFriends();renderTheories()})
+    .catch(function(e){if(e.message==="unauthorized"&&reauth++<2){AUTH=null;initBoard()}});
+}
+async function initBoard(){
+  try{
+    var saved=null;try{saved=JSON.parse(localStorage.getItem("doom-auth"))}catch(e){}
+    if(!saved||!saved.token){saved=await api("POST","/api/register",{name:ST.name||"Agent"});try{localStorage.setItem("doom-auth",JSON.stringify(saved))}catch(e){}}
+    AUTH=saved;myId=saved.id;myCode=saved.code;
+    dbRef={collection:function(n){return{doc:function(){return{set:function(d){return setDoc(n,d)}}}}}}; // keeps the older rendering code working
+    $("lbn").textContent="Your name and percentage are visible to everyone who opens this page.";
+    pushBoard(true);pullState();
+    if(!window.__poll)window.__poll=setInterval(function(){if(!document.hidden)pullState()},10000);
+  }catch(e){$("lb").textContent="Leaderboard unavailable right now."}
+}
+function pushBoard(now){
+  if(!AUTH||!ST.name)return;
+  clearTimeout(pushT);
+  pushT=setTimeout(function(){api("POST","/api/board",{name:ST.name,seen:seenBits(),quiz:ST.quiz==null?null:ST.quiz}).then(pullState).catch(function(){})},now?0:1500);
+}
+function renderBoard(){drawCard();
+  if(!lastRows.length){$("lb").textContent="No one on the board yet. Be the first.";return}
+  $("lb").innerHTML='<table class="lb">'+lastRows.slice().sort(function(a,b){return(+b.pct||0)-(+a.pct||0)}).slice(0,25).map(function(r,i){
+    return'<tr class="'+(r.id===myId?"me":"")+'"><td class="big" style="font-size:26px">'+(i+1)+'</td><td>'+esc(r.name||"Agent")+'</td><td>'+esc(r.rank||"")+'</td><td class="big" style="font-size:26px">'+fmt(+r.pct||0)+'%</td></tr>';
+  }).join("")+'</table>';
+}
+
+// ---------- THE WHOLE PAGE FOLLOWS THE POINTER ----------
+var MX=-999,MY=-999,cx=0,cy=0,root=document.documentElement,calm2=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+addEventListener("pointermove",function(e){
+  MX=e.clientX;MY=e.clientY;
+  if(calm2)return;
+  root.style.setProperty("--px",(e.clientX/innerWidth-.5)*2); // -1 to 1 across the screen: drives the parallax layers
+  root.style.setProperty("--py",(e.clientY/innerHeight-.5)*2);
+  var el=e.target.closest&&e.target.closest(".panel,.card,.bdg,.opt"); // cursor spotlight inside whichever glass piece is under the pointer
+  if(el){var r=el.getBoundingClientRect();el.style.setProperty("--mx",e.clientX-r.left+"px");el.style.setProperty("--my",e.clientY-r.top+"px")}
+});
+addEventListener("scroll",function(){root.style.setProperty("--sy",scrollY)},{passive:true});
+(function glow(){cx+=(MX-cx)*.12;cy+=(MY-cy)*.12;var g=$("cur");if(g)g.style.transform="translate("+cx+"px,"+cy+"px)";requestAnimationFrame(glow)})();
+if("IntersectionObserver" in window){ // sections slide in as you scroll to them
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.08});
+  document.querySelectorAll("main section").forEach(function(el){el.classList.add("rev");io.observe(el)});
+}
+
+// ---------- PINNED BAR: appears only once you scroll past the big countdown and the big progress panel ----------
+var navBase=0;
+function updatePin(){
+  var nav=document.querySelector("nav"),pin=$("pin"),c=$("clock"),sc=$("score");if(!nav||!pin||!c||!sc)return;
+  var open=pin.style.display==="flex";
+  if(!open||!navBase)navBase=nav.getBoundingClientRect().height-(open?pin.offsetHeight:0);   // nav height without the pinned row, so it cannot flicker
+  var showC=c.getBoundingClientRect().bottom<navBase,showP=sc.getBoundingClientRect().bottom<navBase;
+  $("pcd").style.display=showC?"":"none";$("pprog").style.display=showP?"flex":"none";
+  pin.style.display=(showC||showP)?"flex":"none";
+}
+addEventListener("scroll",updatePin,{passive:true});addEventListener("resize",function(){navBase=0;updatePin()});
+
+// ---------- BACKGROUND PARTICLES ----------
+(function(){
+  var c=$("fx"),x=c.getContext("2d"),P=[];
+  function rs(){c.width=innerWidth;c.height=innerHeight}rs();addEventListener("resize",rs);
+  for(var i=0;i<60;i++)P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,v:.2+Math.random()*.6,r:1+Math.random()*2});
+  (function f(){x.clearRect(0,0,c.width,c.height);
+    P.forEach(function(p){p.y-=p.v;var dx=p.x-MX,dy=p.y-MY,d=Math.sqrt(dx*dx+dy*dy);if(d<130&&d>0){p.x+=dx/d*(130-d)*.06;p.y+=dy/d*(130-d)*.06} // particles drift away from the pointer
+     if(p.y<0){p.y=c.height;p.x=Math.random()*c.width}
+      x.fillStyle="rgba(255,30,66,.5)";x.fillRect(p.x,p.y,p.r,p.r)});
+    requestAnimationFrame(f)})();
+})();
+
+// ---------- BOOT ----------
+(function(){var b=$("bg"),i=0;
+  A.bg.forEach(function(u,k){var d=document.createElement("i");d.style.backgroundImage="url("+u+")";if(!k)d.className="on";b.appendChild(d)});
+  if(A.bg.length>1)setInterval(function(){var c=b.children;c[i].className="";i=(i+1)%c.length;c[i].className="on"},6000);
+})();
+load();
+// ids moved when the catalog grew: drop saved ticks or favourites that point past the core list
+Object.keys(ST.seen).forEach(function(k){if(+k>LAST)delete ST.seen[k]});
+ST.fav=ST.fav.filter(function(i){return i<D.length});
+ST.tiers=[1,2,3,4,5,6].filter(tierDone); // groups already finished before this visit do not pop up
+if(!ST.votes)ST.votes={};if(!ST.friends)ST.friends=[];if(!ST.tv)ST.tv={};
+startIntro();
+</script>
+</body>
+</html>
