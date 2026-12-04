@@ -226,6 +226,16 @@ body.light .score .big,body.light .rank{color:var(--tx);color:color-mix(in srgb,
 .ld td{padding:8px;vertical-align:top;font-size:13px}
 .ld tr.me td{background:rgba(255,30,66,.12);color:var(--tx)}
 @media(max-width:768px){#chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}#chips .chip{flex:0 0 auto}}
+.support{text-align:center}
+.support a{display:inline-block;max-width:min(560px,100%);border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.2);box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .2s,box-shadow .2s;margin:6px 0}
+.support a:hover,.support a:focus-visible{transform:translateY(-3px) scale(1.01);box-shadow:0 0 28px var(--cr);outline:0}
+.support img{display:block;width:100%;height:auto}
+.lockwrap{position:relative;overflow:hidden}
+#gm.locked{filter:blur(4px) saturate(.6);opacity:.5;pointer-events:none;user-select:none;min-height:190px}
+.soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;z-index:2;padding:12px}
+.soon b{font:44px "Bebas Neue",Impact,sans-serif;letter-spacing:.12em;color:#fff;text-shadow:0 0 18px rgba(255,30,66,.6);border:2px solid var(--cr);padding:4px 22px;background:rgba(7,8,10,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.soon span{font-size:14px;color:var(--tx)}
+body.light .soon b{color:var(--tx);background:rgba(255,255,255,.75)}
 </style>
 </head>
 <body class="safe">
@@ -273,12 +283,13 @@ body.light .score .big,body.light .rank{color:var(--tx);color:color-mix(in srgb,
 <div class="tilt" id="tilt"><div id="cardwrap"><canvas id="cardf" width="750" height="1050"></canvas><canvas id="cardb" width="750" height="1050"></canvas></div></div>
 <div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="dlf" style="font-size:18px;padding:8px 18px">Download front (PNG)</button><button class="btn" id="dlb" style="font-size:18px;padding:8px 18px">Download back (PNG)</button><button class="btn" id="dlg" style="font-size:18px;padding:8px 18px">Download spinning card (GIF)</button></div><p class="note" id="gifmsg" style="text-align:center"></p></section>
 <section id="quiz"><h2>The Doom Gauntlet: Prove Your Worth to Latveria</h2><div class="panel" id="qz"></div></section>
-<section id="game"><h2>Marvel Event Mode</h2><div class="panel" id="gm"></div></section>
+<section id="game"><h2>Marvel Event Mode</h2><div class="panel lockwrap"><div id="gm"></div><div class="soon" id="soon"><b>Coming Soon</b><span>Choices based on your card character are on the way.</span></div></div></section>
 <section id="board"><h2>Global Leaderboard</h2>
 <div class="panel" id="lb">Loading…</div>
 <p class="note" id="lbn"></p></section>
 <section id="friends"><h2>Friends</h2><div class="panel" id="fr"></div></section>
 <section id="theories"><h2>Fan Theories War Room</h2><div class="panel" id="th"></div></section>
+<section id="support"><h2>Support The Creator</h2><div class="panel support"><p>Enjoying the site? Tap the image to give as much or as little as you like. It is completely optional.</p><a href="https://paystack.shop/pay/4x2rnkvce6" target="_blank" rel="noopener noreferrer" aria-label="Support the creator, opens Paystack in a new tab"><img src="/media/support.jpg" alt="Support the creator" loading="lazy"></a><p class="note">Payments are handled by Paystack. A donation does not buy anything. This is an unofficial fan project, not affiliated with Marvel or Disney.</p></div></section>
 </main>
 <div id="dock"><a id="dpill" href="#id"><b id="dpct">0%</b><span id="drank"></span></a><a href="#hub">Hub</a><a href="#badges">Badges</a><a href="#id">Card</a><a href="#board">Board</a></div>
 </div>
@@ -465,6 +476,7 @@ var RK={
 var RORDER=["Unranked","Civilian","Defender","Thunderbolt","The Fantastic Four","The X-Men","Avenger","You Are Doom","Watcher","The Living Tribunal","The One Above All"];
 var ORDER=[[0,"Civilian"],[17,"Defender"],[34,"Thunderbolt"],[51,"The Fantastic Four"],[68,"The X-Men"],[85,"Avenger"]]; // six even steps across 0-100%
 // Uploaded media: bg = background slideshow, vid = intro video, ch = congratulating character image per rank name
+var EVENTS_LOCKED=true; // set to false to open Marvel Event Mode
 var A={bg:["/media/bg1.jpg","/media/bg2.jpg","/media/bg3.jpg","/media/bg4.jpg"],
  snd:{ambient:"/media/ambient.mp3",tick:"/media/tick.mp3",tock:"/media/tock.mp3"},sndB64:false,
  ch:{"Civilian":"/media/ch_civilian.jpg","Defender":"/media/ch_defender.jpg","Thunderbolt":"/media/ch_thunderbolt.jpg","The Fantastic Four":"/media/ch_torch.jpg","The X-Men":"/media/ch_cyclops.jpg","Avenger":"/media/ch_thor.jpg","Watcher":"/media/ch_watcher.jpg","You Are Doom":"/media/ch_doom2.jpg","The Living Tribunal":"/media/ch_tribunal.jpg","The One Above All":"/media/ch_oaa.jpg"}};
@@ -753,8 +765,8 @@ var BADGES=TRACKS.map(function(t){return{id:"t_"+t[0],name:t[0],desc:t[1],f:func
   BADGES.push({id:"buff",name:"Film Buff",desc:"Watch 50 movies",f:function(){return[Math.min(cnt(kind("F")),50),50]}});
   BADGES.push({id:"top3",name:"Top Three",desc:"Star three favourites",f:function(){return[Math.min(ST.fav.length,3),3]}});
   BADGES.push({id:"gauntlet",name:"Gauntlet Survivor",desc:"Finish the Doom Gauntlet once",f:function(){return[ST.quiz!=null?1:0,1]}});
-  BADGES.push({id:"ev1",name:"Event Hero",desc:"Finish a Marvel event",f:function(){return[Math.min((ST.evDone||[]).length,1),1]}});
-  BADGES.push({id:"ev3",name:"Multiversal Veteran",desc:"Finish three different Marvel events",f:function(){return[Math.min((ST.evDone||[]).length,3),3]}});
+  if(!EVENTS_LOCKED)BADGES.push({id:"ev1",name:"Event Hero",desc:"Finish a Marvel event",f:function(){return[Math.min((ST.evDone||[]).length,1),1]}});
+  if(!EVENTS_LOCKED)BADGES.push({id:"ev3",name:"Multiversal Veteran",desc:"Finish three different Marvel events",f:function(){return[Math.min((ST.evDone||[]).length,3),3]}});
 })();
 function earnedIds(){return BADGES.filter(function(b){var p=b.f();return p[1]>0&&p[0]>=p[1]}).map(function(b){return b.id})}
 function badgeName(id){return BADGES.filter(function(b){return b.id===id})[0].name}
@@ -2325,7 +2337,14 @@ function eventsFor(name){return Object.keys(EVENTS).filter(function(k){return EV
 function allEventHeroes(){var o=[];Object.keys(EVENTS).forEach(function(k){EVENTS[k].who.forEach(function(w){if(o.indexOf(w)<0)o.push(w)})});return o}
 function gameCtx(){var mc=myChar(stats());return{me:mc.name,ask:mc.name==="Iron Man"?"Maria Hill":"Tony Stark",tony:mc.name==="Iron Man"?"you":"Tony Stark"}}
 function renderGame(){
-  var el=$("gm");if(!el)return;var cx=gameCtx(),G=ST.game,evs=eventsFor(cx.me);
+  var el=$("gm");if(!el)return;
+  el.className=EVENTS_LOCKED?"locked":"";if(EVENTS_LOCKED)el.setAttribute("inert","");else el.removeAttribute("inert");$("soon").style.display=EVENTS_LOCKED?"":"none"; /* locked: still visible, but not clickable */
+  if(EVENTS_LOCKED){ // a sample of what the mode looks like, shown behind the Coming Soon sign
+    var P0=EVENTS.civil,P1=P0.scenes[0];
+    el.innerHTML='<p class="note">Your card character: <b>Captain America</b> (sample)</p><p>'+esc(P0.intro)+'</p><p class="note">'+esc(P0.title)+' · decision 1 of '+P0.scenes.length+' · you are Captain America</p><p>'+esc(P1.t.replace("{ask}","Tony Stark").replace("{tony}","Tony Stark"))+'</p>'+P1.c.map(function(c){return'<button class="chip" tabindex="-1" style="display:block;width:100%;margin:6px 0;text-align:left;padding:12px">'+esc(c.t)+'</button>'}).join("");
+    return;
+  }
+  var cx=gameCtx(),G=ST.game,evs=eventsFor(cx.me);
   function T(t){return t.replace("{ask}",cx.ask).replace("{tony}",cx.tony)}
   if(!G||!EVENTS[G.ev]){
     if(!evs.length){el.innerHTML='<p class="note">Your card character: <b>'+esc(cx.me)+'</b></p><p>No event has been written for '+esc(cx.me)+' yet. Events only use stories a character was really part of, so I will not give you someone else’s.</p><p class="note">Events exist so far for: '+allEventHeroes().map(esc).join(", ")+'. Your character can change as you climb the ranks.</p>';return}
@@ -2341,6 +2360,7 @@ function renderGame(){
   el.innerHTML=(G.i===0?'<p>'+esc(E.intro)+'</p>':'')+'<p class="note">'+esc(E.title)+' · decision '+(G.i+1)+' of '+E.scenes.length+' · you are '+esc(cx.me)+'</p><p>'+esc(T(sc.t))+'</p>'+sc.c.map(function(c,k){return'<button class="chip" style="display:block;width:100%;margin:6px 0;text-align:left;padding:12px" data-g="c'+k+'">'+esc(c.t)+'</button>'}).join("");
 }
 $("gm").onclick=function(e){
+  if(EVENTS_LOCKED)return;
   var g=e.target.dataset.g;if(!g)return;
   var cx=gameCtx();
   if(g==="restart"){ST.game=null;save();renderGame();return}

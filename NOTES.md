@@ -6,7 +6,7 @@ Fan-made tracker for how ready someone is for *Avengers: Doomsday*. Unofficial; 
 | Path | What it is |
 |---|---|
 | `public/index.html` | The whole website: HTML, CSS and JavaScript in one file. It also holds the title list, spoiler notes, quiz questions, rank rules and card drawing. |
-| `public/media/` | 14 images (4 background slides, 10 rank characters) and 3 sounds: `ambient.mp3` (a seamless loop of the sci-fi atmosphere), `tick.mp3` and `tock.mp3` (the countdown). |
+| `public/media/` | 15 images (4 background slides, 10 rank characters, the Support The Creator picture) and 3 sounds: `ambient.mp3` (a seamless loop of the sci-fi atmosphere), `tick.mp3` and `tock.mp3` (the countdown). |
 | `lib/core.js` | All backend logic: score rules, routes, validation, moderation, rate limits. Talks to the database only through `db.get/all/run/exec`. |
 | `lib/db-pg.js` | Postgres adapter (used on Vercel). |
 | `lib/db-sqlite.js` | SQLite adapter (used by `server.js`). |
@@ -53,3 +53,7 @@ No email or password. The browser registers an anonymous account on first visit 
 - Make changes on a branch and open a pull request; do not push straight to `main`.
 - Keep secrets (database URL, admin token) in Vercel's environment settings, never in the repo.
 - Run `node --test` before every pull request.
+
+## Event Mode is locked, and the donation link
+- Marvel Event Mode is visible but locked behind a "Coming Soon" sign. The switch is `var EVENTS_LOCKED=true;` near the top of the script in `public/index.html`. Set it to `false` to open it (the event badges appear then too). All seven events are still in the page, just not playable.
+- "Support The Creator" sits at the bottom of the page. The picture (`public/media/support.jpg`) is a link to the Paystack page `https://paystack.shop/pay/4x2rnkvce6`, opening in a new tab. To change the link or the picture, edit the `<section id="support">` block.
