@@ -9,7 +9,7 @@ See `NOTES.md` for a map of the code and the rules that must stay in step.
 ## What is inside
 
 ```
-public/        the website (index.html) and media/ (14 images and 3 sounds)
+public/        the website (index.html) and media/ (15 images and 3 sounds)
 api/           Vercel functions, one small file per endpoint
 lib/           shared backend code and the two database adapters
 server.js      plain Node server (SQLite) for local runs or hosts with a disk
